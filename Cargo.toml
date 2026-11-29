@@ -6,7 +6,6 @@
 [workspace]
 resolver = "3"
 members = [
-    "Enmesh",
     "MeshCore",
     "Meshtastic",
     "Reticulum",
