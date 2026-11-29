@@ -12,20 +12,20 @@ Mesh LoRa mitigates the congestion of LoRa channels by constantly evolving LoRa
 channels to support access by the mesh participants.
 
 Mesh LoRa's only concern is propagation of data, supporting all mesh content
-semantics ([Meshtastic][1], [MeshCore][2], and others).
-
+semantics ([Meshtastic][1], [MeshCore][2], and others) equally.
 
 #### Mesh LoRa is being designed per our [RFC Process](https://github.com/redengin/enmesh/wiki/RFC-Process).
+* [RFC Mesh LoRa](https://github.com/redengin/enmesh/wiki/RFC-%E2%80%90-Mesh-LoRa)
 * [RFC Mesh LoRa Anonymity](https://github.com/redengin/enmesh/wiki/RFC-%E2%80%90-Mesh-LoRa-Anonymity)
 * [RFC Mesh LoRa Network Protocol](https://github.com/redengin/enmesh/wiki/RFC-%E2%80%90-Mesh-LoRa-Network-Protocol)
 * [RFC Mesh LoRa RF Protocol](https://github.com/redengin/enmesh/wiki/RFC-%E2%80%90-Mesh-LoRa-RF-Protocol)
 
-#### Visualiztion of Mesh LoRa - https://redengin.github.io/enmesh/
-The visualization was produced per the RFCs to demonstrate how the
-Mesh LoRa design evolves `shards` toward universal mesh communication.
+#### Demonstration of Mesh LoRa - https://redengin.github.io/enmesh/
+The demonstration was produced by AI per the RFCs to demonstrate how
+Mesh LoRa nodes self-organize to ensure access to the mesh.
 
 ### What does Enmesh firmware look like?
-You can run a demonstration - [see enmesh demo](./firmware/enmesh/README.md).
+You can run a demonstration - [see enmesh UX demo](./firmware/enmesh/README.md).
 
 ### Suported Boards ([see flashing instructions](./firmware/boards/README.md))
 <table>
@@ -96,10 +96,12 @@ The architecture requires a minimal BSP layer to be implemeneted to support
 other platforms (nrf52 and others).
 
 
+<!--
 ### Support for WiFi Bridges
 EnMesh firmware supports [MQTT](https://en.wikipedia.org/wiki/MQTT) as a bridge
 over [WiFi](https://en.wikipedia.org/wiki/Wi-Fi) - supporting services like
 [letsmesh.net](LetsMesh.net).
+-->
 
 Repository Overview
 ================================================================================
@@ -138,12 +140,12 @@ C4Component
 
   UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="2")
 ```
-
+<!--
 Enmesh BLE is implemented to support mobile apps that use Meshtastic or
 MeshCore defined BLE services. To further the usage of Enmesh, an
 Enmesh Mobile App will be created to support further control per the
 Enmesh design using an Enmesh BLE service.
-
+-->
 
 <!-- REFERENCES -->
 [1]: https://meshtastic.org/

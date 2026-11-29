@@ -1,10 +1,10 @@
-Enmesh Board Agnostic Implementation
+Enmesh Firmware
 ================================================================================
-The Enmesh architecture requires a minimal BSP support layer to run.
+The Enmesh Firmware crate is hardware agnostic - requiring a minimal BSP support
+layer to support hardware platforms.
 
-### See what Enmesh firmware looks like (without needing hardware)
-You can run a demonstration of the Enmesh UX from the 'enmesh/firmware/enmesh'
-folder.
+### Demonstration of Enmesh Firmware UX
+The following UX demonstrations can be run on your PC.
 
 #### Small Mono Display (128x64)
 ```sh
