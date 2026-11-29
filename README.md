@@ -92,9 +92,8 @@ You can run a demonstration - [see enmesh UX demo](./firmware/enmesh/README.md).
 </tbody>
 </table>
 
-The architecture requires a minimal BSP layer to be implemeneted to support
-other platforms (nrf52 and others).
-
+Extending support to additioinal hardware platforms is trivial - as only a minimal
+BSP layer needs to be implemented. In-work is support for NRF52 platforms.
 
 <!--
 ### Support for WiFi Bridges
