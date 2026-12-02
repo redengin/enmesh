@@ -1,0 +1,7 @@
+services:
+  webserver:
+    image: busybox
+    ports: [8080:8080]
+    volumes:
+      - ./:/webapp
+    command: httpd -f -v -p 8080 -h /webapp
