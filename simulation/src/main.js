@@ -28,7 +28,6 @@ const viewHeight = 570;
 
 const elements = {
   round: document.querySelector("#round-number"),
-  status: document.querySelector("#run-status"),
   map: document.querySelector("#network-map"),
   mapNodeCount: document.querySelector("#map-node-count"),
   channelList: document.querySelector("#channel-list"),
@@ -514,13 +513,6 @@ function render() {
   elements.nodeCount.value = String(simulation.nodes.length);
   elements.nodeCountValue.value = String(simulation.nodes.length);
   elements.trafficValue.value = `${Math.round(simulation.traffic * 100)}%`;
-  const running = intervalId !== null;
-  elements.status.classList.toggle("is-running", running);
-  elements.status.lastElementChild.textContent = running
-    ? "SIMULATION RUNNING"
-    : simulation.tick === 0
-      ? "READY TO SIMULATE"
-      : "SIMULATION PAUSED";
   renderMap();
   renderChannels();
   renderInspector();

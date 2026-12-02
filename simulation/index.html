@@ -14,7 +14,7 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Enmesh simulation home">
+        <a class="brand" href="https://github.com/redengin/enmesh" aria-label="Enmesh Home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path d="M16 4.5 26 10v12L16 27.5 6 22V10L16 4.5Z" />
@@ -22,31 +22,25 @@
               <circle cx="16" cy="16" r="2.1" />
             </svg>
           </span>
-          <span class="brand-name">enmesh<span class="brand-dot">.</span></span>
+          <span class="brand-name">enmesh</span>
           <span class="brand-divider"></span>
-          <span class="brand-product">network lab</span>
+          <span class="brand-product">Mesh LoRa</span>
         </a>
         <div class="topbar-meta">
-          <span class="model-badge"><span></span> CONCEPTUAL MODEL</span>
-          <a class="docs-link" href="./README.md" target="_blank" rel="noreferrer">About this simulation <span aria-hidden="true">↗</span></a>
+          <a class="docs-link" href="https://github.com/redengin/enmesh/wiki/RFC-Process#mesh-lora"
+             target="_blank" rel="noreferrer">About this simulation <span aria-hidden="true">↗</span></a>
         </div>
       </header>
 
       <main>
         <section class="intro">
           <div class="intro-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> MESH LORA / RF PLAYGROUND</p>
-            <h1>Demonstration of Mesh LoRa Propogation</h1>
+            <h1>Mesh LoRa Shard Evolution</h1>
             <p class="intro-description">
-              Mesh LoRa nodes self organize toward `shards` to maximize access to the mesh,
-              while also maximizing access to local content.
-              Watch a crowded channel find its rhythm. Nodes observe contention,
-              advertise local shards, and adapt their transmit range.
+              Mesh LoRa nodes self-organize into <i>shards</i> to maximize participant access to the mesh.
+              Each <i>shard</i> uses a topographically unique LoRa Channel. Mesh LoRa nodes propogate
+              communications across <i>shards</i> toward the PRIMARY SHARD.
             </p>
-          </div>
-          <div class="intro-aside">
-            <div class="round-chip"><span>ROUND</span><strong id="round-number">000</strong></div>
-            <div class="live-indicator" id="run-status"><span class="status-pip"></span><span>READY TO SIMULATE</span></div>
           </div>
         </section>
 
@@ -91,7 +85,7 @@
               <div class="panel-heading">
                 <div>
                   <p class="section-kicker">03 / SCENARIO</p>
-                  <h2>Set the conditions</h2>
+                 <h2>Set the conditions</h2>
                 </div>
               </div>
 
@@ -125,9 +119,12 @@
                 <button class="button button-secondary reset-button" id="reset-button" type="button" aria-label="Reset simulation">
                   <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.3 7A6 6 0 1 1 3 10.5M3 3.5V7h3.5" /></svg>
                 </button>
+                <div class="intro-aside">
+                  <p class="control-caption">Each round represents one shared airtime window.</p>
+                  <div class="round-chip"><span>ROUND</span><strong id="round-number">000</strong></div>
+                </div>
               </div>
-              <p class="control-caption">Each round represents one shared airtime window.</p>
-            </section>
+           </section>
 
             <section class="panel node-panel">
               <div class="panel-heading">

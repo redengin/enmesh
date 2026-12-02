@@ -89,10 +89,6 @@ button {
   letter-spacing: -0.07em;
 }
 
-.brand-dot {
-  color: var(--shard);
-}
-
 .brand-divider {
   width: 1px;
   height: 19px;
@@ -113,7 +109,6 @@ button {
   gap: 24px;
 }
 
-.model-badge,
 .docs-link,
 .section-kicker,
 .map-footer,
@@ -125,16 +120,7 @@ button {
   font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
 }
 
-.model-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #a9b0be;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-}
 
-.model-badge > span,
 .status-pip,
 .footer-pip {
   width: 6px;
@@ -170,7 +156,6 @@ main {
   padding: 46px 0 32px;
 }
 
-.eyebrow,
 .section-kicker {
   margin: 0;
   color: var(--shard);
@@ -178,19 +163,6 @@ main {
   letter-spacing: 0.14em;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 16px;
-}
-
-.eyebrow-line {
-  display: block;
-  width: 19px;
-  height: 1px;
-  background: var(--shard);
-}
 
 h1,
 h2,
@@ -1148,10 +1120,6 @@ input[type="range"]::-moz-range-thumb {
 
   .topbar-meta {
     gap: 0;
-  }
-
-  .model-badge {
-    display: none;
   }
 
   .docs-link {
