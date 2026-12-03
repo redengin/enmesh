@@ -48,6 +48,7 @@ const elements = {
   inspectorNote: document.querySelector("#inspector-note"),
   eventCount: document.querySelector("#event-count"),
   eventList: document.querySelector("#event-list"),
+  seedInput: document.querySelector("#seed-label"),
 };
 
 let simulation = createSimulation();
@@ -58,7 +59,6 @@ let cameraZoom = 1;
 let cameraViewBoxX = 0;
 let cameraViewBoxY = 0;
 let cameraDrag = null;
-const seed = 43117;
 
 function nodeColor(channelId) {
   if (channelId === "primary") return channelPalette[0];
@@ -539,11 +539,13 @@ function setRunning(shouldRun) {
 }
 
 function resetSimulation() {
+  console.log("reset simulation");
   const wasRunning = intervalId !== null;
   simulation = createSimulation({
     nodeCount: Number(elements.nodeCount.value),
     traffic: Number(elements.traffic.value) / 100,
     seed,
+    // seed: parseInt(elements.seedInput.value, 10),
   });
   render();
   if (wasRunning) setRunning(true);
@@ -559,6 +561,8 @@ elements.step.addEventListener("click", () => {
 });
 
 elements.reset.addEventListener("click", resetSimulation);
+
+// elements.seedInput.addEventListener("change", resetSimulation);
 
 elements.nodeCount.addEventListener("input", () => {
   elements.nodeCountValue.value = elements.nodeCount.value;
