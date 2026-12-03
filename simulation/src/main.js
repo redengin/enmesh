@@ -17,7 +17,7 @@ const channelPalette = [
   "#cbd85c",
 ];
 const initialCameraYaw = -0.55;
-const initialCameraPitch = 0.48;
+const initialCameraPitch = 0.18;
 const minimumCameraPitch = 0.16;
 const maximumCameraPitch = 1.25;
 const minimumCameraZoom = 0.75;
@@ -476,7 +476,7 @@ function renderInspector() {
   const peers = getReachablePeers(simulation, node);
   const onShard = node.channelId !== "primary";
   elements.selectedNodeTitle.textContent = `Node ${node.id}`;
-  elements.nodeState.textContent = onShard ? "ON SHARD" : "PRIMARY";
+  elements.nodeState.textContent = onShard ? "SUB-SHARD" : "PRIMARY SHARD";
   elements.nodeState.classList.toggle("is-shard", onShard);
   elements.nodeIcon.classList.toggle("is-shard", onShard);
   elements.nodeState.style.setProperty("--channel-color", nodeColor(node.channelId));
