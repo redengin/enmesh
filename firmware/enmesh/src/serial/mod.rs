@@ -14,8 +14,6 @@ pub async fn run(
     mut serial: impl Serial,
 ) {
     info!("{TAG} started. You can now send configuration commands");
-
-    let mut mode = SessionMode::Enmesh;
     let mut command: heapless::String<80> = heapless::String::new();
 
     loop {
@@ -27,7 +25,7 @@ pub async fn run(
                         // upon 'carriage return' submit the command
                         const NEWLINE: [u8; 1] = [b'\n'];
                         let _ = serial.write_async(&NEWLINE).await;
-                        match handle_command(&mut mode, global_state, command.as_str()).await {
+                        match handle_command(global_state, command.as_str()).await {
                             Ok(s) => {
                                 if let Some(message) = s {
                                     let _ = serial.write_async(message.as_bytes()).await;
@@ -42,7 +40,7 @@ pub async fn run(
                         command.clear();
 
                         // send new prompt to the console
-                        let _ = serial.write_async(mode.prompt()).await;
+                        let _ = serial.write_async(b"enmesh> ").await;
                     }
                     b'\x08' => {
                         // upon backspace drop the last char
@@ -59,7 +57,7 @@ pub async fn run(
                         let _ = serial.read_async(&mut buffer).await;
 
                         // redisplay the command
-                        let _ = serial.write_async(mode.prompt()).await;
+                        let _ = serial.write_async(b"enmesh> ").await;
                         let _ = serial.write_async(command.as_bytes()).await;
                     }
                     _ => {
@@ -77,10 +75,7 @@ pub async fn run(
 }
 
 
-mod meshcore_bindings;
-
 async fn handle_command<'a>(
-    mode: &mut SessionMode,
     global_state: &'static RwLock<NoopRawMutex, crate::State>,
     command: &'a str,
 ) -> Result<Option<heapless::String<80>>, &'a str> {
@@ -89,69 +84,10 @@ async fn handle_command<'a>(
     if command.is_empty() {
         return Ok(None);
     }
-    else if command == "exit" {
-        // return to enmesh mode
-        *mode = SessionMode::Enmesh;
-        return Ok(None);
-    }
 
-    match mode {
-        SessionMode::Enmesh => {
-            if command == "meshcore" || command == "mc" {
-                // enter meshcore mode
-                *mode = SessionMode::MeshCore;
-                return Ok(None);
-            }
-
-            if command == "meshtastic" || command == "mt" {
-                // enter meshtastic mode
-                *mode = SessionMode::Meshtastic;
-                return Ok(None);
-            }
-
-            // TODO handle enmesh commands
-        }
-
-        SessionMode::MeshCore => {
-            match meshcore::cli::CliCommands::from_string(command) {
-                Ok(cli_command) => {
-                    match meshcore_bindings::handle(global_state, cli_command).await {
-                        Ok(m) => {
-                            if let Some(message) = m {
-                                return Ok(Some(message))
-                            }
-                            else {
-                                return Ok(None)
-                            }
-                        }
-                        Err(message) => return Err(message)
-                    }
-                }
-                Err(message) => return Err(message)
-            }
-        }
-
-        SessionMode::Meshtastic => {
-            // TODO handle meshstastic commands
-        }
-    }
     Err("not implemented")
 }
 
-enum SessionMode {
-    Enmesh,
-    MeshCore,
-    Meshtastic,
-}
-impl SessionMode {
-    pub fn prompt(&self) -> &'static [u8] {
-        return match self {
-            Self::Enmesh => "\n\nenmesh> ".as_bytes(),
-            Self::MeshCore => "\n\nmeshcore> ".as_bytes(),
-            Self::Meshtastic => "\n\nmeshtastic> ".as_bytes(),
-        };
-    }
-}
 
 pub trait Serial {
     #![allow(async_fn_in_trait)]
