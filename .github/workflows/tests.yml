@@ -18,7 +18,7 @@ jobs:
 
   # Check formatting with rustfmt
   formatting:
-    name: Rust syntax format (cargo fmt)
+    name: Rust syntax (cargo fmt)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
