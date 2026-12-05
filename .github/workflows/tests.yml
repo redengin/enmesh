@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    name: cargo test
+    name: Tests (cargo test)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -18,7 +18,7 @@ jobs:
 
   # Check formatting with rustfmt
   formatting:
-    name: cargo fmt
+    name: Rust syntax format (cargo fmt)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
