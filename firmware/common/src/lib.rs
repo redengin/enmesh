@@ -1,11 +1,16 @@
+//! # Common crates used for firmware implementations
+//!
+//! [embassy.rs](https://github.com/embassy-rs/embassy) based
+//!
+
+// firmware runs in no_std environments
 #![no_std]
 
 /// provide logging
-/// - devices use the serial communications for console configuration
-///     therefore they must support string logging (e.g. can't support defmt)
+/// - defmt isn't used, as the serial port is used for CLI configuration
 pub use log;
 
-// embedded utils
+// embedded primitives
 //------------------------------------------------------------------------------
 pub use embedded_graphics;
 pub use embedded_hal;
@@ -27,10 +32,16 @@ pub use embassy_usb;
 //------------------------------------------------------------------------------
 
 // LoRa support
-//..............................................................................
+//------------------------------------------------------------------------------
 pub use lora_modulation;
 pub use lora_phy;
-//..............................................................................
+//------------------------------------------------------------------------------
+
+// hardware support
+//------------------------------------------------------------------------------
+pub mod button;
+pub mod led;
+//------------------------------------------------------------------------------
 
 // graphics support
 //------------------------------------------------------------------------------
@@ -39,12 +50,6 @@ pub use profont;
 pub use tinyqoi;
 //------------------------------------------------------------------------------
 
-// Hardware drivers
-//------------------------------------------------------------------------------
-pub mod button;
-pub mod led;
-//..............................................................................
-
-// BLE Host
+// bluetooth support
 //------------------------------------------------------------------------------
 pub use trouble_host;
