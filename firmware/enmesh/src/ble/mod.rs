@@ -5,7 +5,7 @@ use common::*;
 #[allow(unused_imports)]
 use log::*;
 use serde::{Deserialize, Serialize};
-const TAG: &str = "[BLE Host]";
+const _TAG: &str = "[BLE Host]";
 
 // provide the enmesh firmware interfaces
 use crate::prelude::*;
@@ -14,16 +14,16 @@ use crate::prelude::*;
 use trouble_host::prelude::*;
 
 // provide additional sync primitives
-use embassy_futures::join::join;
+// use embassy_futures::join::join;
 
 // /// BLE server impelementation
 // FIXME
 // mod server;
 
 pub async fn run(
-    global_state: &'static RwLock<NoopRawMutex, crate::State>,
-    ble_controller: impl trouble_host::Controller,
-    mac: [u8; 6],
+    _global_state: &'static RwLock<NoopRawMutex, crate::State>,
+    _ble_controller: impl trouble_host::Controller,
+    _mac: [u8; 6],
 ) {
     // debug!("{TAG} starting...");
 
