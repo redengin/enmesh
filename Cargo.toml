@@ -7,7 +7,6 @@
 resolver = "3"
 members = [
     "firmware/common",
-    "firmware/common/src/epd",
     "firmware/enmesh",
     "firmware/enmesh/generated",
 ]
