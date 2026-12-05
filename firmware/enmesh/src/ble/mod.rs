@@ -295,9 +295,9 @@ impl From<StoredBleBond> for trouble_host::BondInformation {
         Self {
             ltk: trouble_host::LongTermKey(stored_bond.long_term_key),
             identity: trouble_host::Identity {
-                addr: trouble_host::Address{
+                addr: trouble_host::Address {
                     kind: AddrKind::RANDOM,
-                    addr: BdAddr::new(stored_bond.peer_address)
+                    addr: BdAddr::new(stored_bond.peer_address),
                 },
                 irk: None,
             },

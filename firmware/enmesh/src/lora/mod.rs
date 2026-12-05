@@ -145,7 +145,6 @@ pub trait LoRaRf {
 
         // receive packets
         self.do_rx(lora_radio, &packet_params).await;
-
     }
 
     /// default implementation should be sufficient
@@ -155,8 +154,10 @@ pub trait LoRaRf {
         lora_config: &EnmeshLoRaConfig,
     ) {
         // transmit packets until airtime expires
-        let tx_stop_time = embassy_time::Instant::now() +
-            embassy_time::Duration::from_millis(lora_config.modulation_config.air_time_millis as u64);
+        let tx_stop_time = embassy_time::Instant::now()
+            + embassy_time::Duration::from_millis(
+                lora_config.modulation_config.air_time_millis as u64,
+            );
 
         // send packets
         while self.has_transmit_packets() {

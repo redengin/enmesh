@@ -37,8 +37,7 @@ pub enum WordSize {
     _32Bit = 4,
 }
 impl WordSize {
-    pub const fn max() -> Self
-    {
+    pub const fn max() -> Self {
         Self::_32Bit
     }
 }
@@ -67,9 +66,21 @@ mod tests {
     #[test]
     fn test_utils_buffer_size() {
         const ATLEAST_SIZE: usize = 1;
-        assert_eq!(WordSize::_8Bit as usize, utils::buffer_size(ATLEAST_SIZE, WordSize::_8Bit), "8 bit failed");
-        assert_eq!(WordSize::_16Bit as usize, utils::buffer_size(ATLEAST_SIZE, WordSize::_16Bit), "16 bit failed");
-        assert_eq!(WordSize::_32Bit as usize, utils::buffer_size(ATLEAST_SIZE, WordSize::_32Bit), "32 bit failed");
+        assert_eq!(
+            WordSize::_8Bit as usize,
+            utils::buffer_size(ATLEAST_SIZE, WordSize::_8Bit),
+            "8 bit failed"
+        );
+        assert_eq!(
+            WordSize::_16Bit as usize,
+            utils::buffer_size(ATLEAST_SIZE, WordSize::_16Bit),
+            "16 bit failed"
+        );
+        assert_eq!(
+            WordSize::_32Bit as usize,
+            utils::buffer_size(ATLEAST_SIZE, WordSize::_32Bit),
+            "32 bit failed"
+        );
     }
 
     #[test]

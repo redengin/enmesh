@@ -6,7 +6,7 @@ use log::*;
 const TAG: &str = "[Settings]";
 
 // provide the serialization traits
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Settings {
@@ -46,7 +46,10 @@ impl BleSettings {
             }
         }
         // replace the oldest
-        debug!("{TAG} replacing the oldest bond @ {}", self.oldest_bond_index);
+        debug!(
+            "{TAG} replacing the oldest bond @ {}",
+            self.oldest_bond_index
+        );
         self.bonds[self.oldest_bond_index as usize] = Some(new_bond.into());
         self.oldest_bond_index = (self.oldest_bond_index + 1) % MAX_BLE_BONDS;
         debug!("{TAG} next oldest bond @ {}", self.oldest_bond_index);

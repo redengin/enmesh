@@ -7,7 +7,7 @@ pub struct StatusLed<LED> {
 }
 impl<LED> StatusLed<LED>
 where
-    LED: common::led::LedState
+    LED: common::led::LedState,
 {
     pub fn new(led: LED) -> Self {
         Self {
@@ -16,8 +16,7 @@ where
         }
     }
 
-    pub fn set_mode(&mut self, mode: LedStatusMode)
-    {
+    pub fn set_mode(&mut self, mode: LedStatusMode) {
         self.mode = mode;
     }
 
@@ -29,7 +28,7 @@ where
             LedStatusMode::ON => {
                 let _ = self.led.on();
             }
-         }
+        }
     }
 }
 

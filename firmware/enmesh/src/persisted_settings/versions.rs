@@ -54,7 +54,11 @@ impl PersistedSettingsHeader {
                 debug!("{TAG} storage read successful");
             }
             Err(e) => {
-                error!("{TAG} storage read failed [buffer_sz: {}]: {:?}", buffer.len(), e);
+                error!(
+                    "{TAG} storage read failed [buffer_sz: {}]: {:?}",
+                    buffer.len(),
+                    e
+                );
                 return None;
             }
         }
@@ -68,7 +72,10 @@ impl PersistedSettingsHeader {
                 Some(header)
             }
             Err(e) => {
-                error!("{TAG} deserialization failed [buffer_sz: {}]: {e}", buffer.len());
+                error!(
+                    "{TAG} deserialization failed [buffer_sz: {}]: {e}",
+                    buffer.len()
+                );
                 None
             }
         };
@@ -86,13 +93,18 @@ impl PersistedSettingsHeader {
                 if PERSISTED_SETTINGS_HEADER_SZ != bytes.len() {
                     if PERSISTED_SETTINGS_HEADER_SZ < bytes.len() {
                         // (see test validate_PERSISTED_SETTINGS_HEADER_SZ to find correct value)
-                        warn!("{TAG} incorrect PERSISTED_SETTINGS_HEADER_SZ \
-                            (is: {PERSISTED_SETTINGS_HEADER_SZ}, should be at least: {})", bytes.len());
+                        warn!(
+                            "{TAG} incorrect PERSISTED_SETTINGS_HEADER_SZ \
+                            (is: {PERSISTED_SETTINGS_HEADER_SZ}, should be at least: {})",
+                            bytes.len()
+                        );
                     }
                 }
             }
             Err(e) => {
-                error!("{TAG} serialization failed [buffer_sz: {PERSISTED_SETTINGS_HEADER_BUFFER_SZ}]: {e}");
+                error!(
+                    "{TAG} serialization failed [buffer_sz: {PERSISTED_SETTINGS_HEADER_BUFFER_SZ}]: {e}"
+                );
             }
         }
 

@@ -9,25 +9,25 @@ pub mod prelude {
     /// provide string creation
     pub use crate::alloc::string::ToString;
 
-    /// provide embedded graphics primitives
-    pub use embedded_graphics::prelude::*;
+    pub use embedded_graphics::image::Image;
     pub use embedded_graphics::mono_font::{self, MonoTextStyle};
     pub use embedded_graphics::pixelcolor::*;
+    /// provide embedded graphics primitives
+    pub use embedded_graphics::prelude::*;
     pub use embedded_graphics::primitives::*;
     pub use embedded_graphics::text::Text;
     pub use embedded_graphics::text::renderer::TextRenderer;
-    pub use embedded_graphics::image::Image;
 
     /// provide additional fonts
     pub use common::profont;
 
-    /// provide embedded layout primitives
-    pub use embedded_layout::prelude::*;
+    pub use embedded_layout::View as LayoutView;
     pub use embedded_layout::layout::linear::FixedMargin;
     pub use embedded_layout::layout::linear::LinearLayout;
     pub use embedded_layout::layout::linear::spacing::DistributeFill;
     pub use embedded_layout::object_chain::Chain;
-    pub use embedded_layout::View as LayoutView;
+    /// provide embedded layout primitives
+    pub use embedded_layout::prelude::*;
 }
 
 /// provide the shared crates via re-export
@@ -93,7 +93,7 @@ impl PageController {
         // show BLE pairing dialog overlay upon Pairing
         use crate::state::BleStatus;
         match model.ble_status {
-            BleStatus::Pairing {..} => {
+            BleStatus::Pairing { .. } => {
                 if !self.ble_pairing_dialog {
                     BlePairingDialog.refresh(display, theme, model);
                     self.ble_pairing_dialog = true;

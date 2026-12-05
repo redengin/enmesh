@@ -6,11 +6,10 @@ pub async fn run<DISPLAY>(
     mut display: DISPLAY,
     button: impl button::ButtonState,
     led: impl led::LedState,
-)
-where
+) where
     DISPLAY: BufferedDisplay,
-    <DISPLAY as embedded_graphics::draw_target::DrawTarget>::Color: From<embedded_graphics::pixelcolor::Rgb888>
-    + themes::ThemeForColor,
+    <DISPLAY as embedded_graphics::draw_target::DrawTarget>::Color:
+        From<embedded_graphics::pixelcolor::Rgb888> + themes::ThemeForColor,
 {
     // create the status led
     let _status_led = status_led::StatusLed::new(led);
@@ -36,7 +35,8 @@ where
         if display.is_powered() {
             // update the display
             use embedded_graphics::draw_target::DrawTargetExt;
-            let needs_refresh = page_controller.update(&mut display.color_converted(), &theme, &model);
+            let needs_refresh =
+                page_controller.update(&mut display.color_converted(), &theme, &model);
             if needs_refresh {
                 display.flush().await.ok();
             }
@@ -46,12 +46,10 @@ where
         // TODO
 
         // monitor button
-        if let Some(event) = button_monitor.update().await
-        {
+        if let Some(event) = button_monitor.update().await {
             if display.is_powered() {
                 page_controller.handle_event(&event);
-            }
-            else {
+            } else {
                 display.power_on().await;
             }
         }
@@ -99,8 +97,7 @@ where
     BUTTON: button::ButtonState,
 {
     pub fn new(button: BUTTON) -> Self {
-        Self
-        {
+        Self {
             button,
             active_start: None,
         }
@@ -109,39 +106,33 @@ where
     const SCAN_PERIOD_MILLIS: u64 = 10;
     const SHORT_PRESS_DURATION: Duration = Duration::from_millis(2 * Self::SCAN_PERIOD_MILLIS);
     const LONG_PRESS_DURATION: Duration = Duration::from_millis(30 * Self::SCAN_PERIOD_MILLIS);
-    fn scan_button(&mut self) -> Option<HidEvent>
-    {
+    fn scan_button(&mut self) -> Option<HidEvent> {
         if let Ok(is_active) = self.button.is_active() {
             if is_active && self.active_start.is_none() {
                 // memo when the press began
                 self.active_start = Some(Instant::now());
-            }
-            else if !is_active && self.active_start.is_some() {
+            } else if !is_active && self.active_start.is_some() {
                 let duration = Instant::now() - self.active_start.unwrap();
                 // clear the memo
                 self.active_start = None;
 
                 // determine HID Event
                 if duration > Self::LONG_PRESS_DURATION {
-                    return Some(HidEvent::Select)
-                }
-                else if duration > Self::SHORT_PRESS_DURATION {
-                    return Some(HidEvent::Next)
-                }
-                else {
-                    return None
+                    return Some(HidEvent::Select);
+                } else if duration > Self::SHORT_PRESS_DURATION {
+                    return Some(HidEvent::Next);
+                } else {
+                    return None;
                 }
             }
         }
         None
     }
 
-    pub async fn update(&mut self) -> Option<HidEvent>
-    {
+    pub async fn update(&mut self) -> Option<HidEvent> {
         let mut ticker = Ticker::every(Duration::from_millis(Self::SCAN_PERIOD_MILLIS));
         for _ in 0..4 {
-            if let Some(event) = self.scan_button()
-            {
+            if let Some(event) = self.scan_button() {
                 return Some(event);
             }
             // delay until next cycle
@@ -151,23 +142,21 @@ where
         None
     }
 
-    pub fn update_sync(&mut self, delay_ns: &mut impl embedded_hal::delay::DelayNs) -> Option<HidEvent>
-    {
+    pub fn update_sync(
+        &mut self,
+        delay_ns: &mut impl embedded_hal::delay::DelayNs,
+    ) -> Option<HidEvent> {
         for _ in 0..4 {
-            if let Some(event) = self.scan_button()
-            {
+            if let Some(event) = self.scan_button() {
                 return Some(event);
             }
-             // delay until next cycle
+            // delay until next cycle
             delay_ns.delay_ms(Self::SCAN_PERIOD_MILLIS as u32);
         }
 
         None
     }
-
-
 }
-
 
 /// provide screens and navigation
 pub mod pages;

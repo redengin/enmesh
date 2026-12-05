@@ -55,7 +55,7 @@ impl crate::ux::pages::View for BatteryWidget {
                 .stroke_color(theme.color)
                 .fill_color(theme.background)
                 .build(),
-             draw_target,
+            draw_target,
         )
         .ok();
 
@@ -65,11 +65,7 @@ impl crate::ux::pages::View for BatteryWidget {
             Point::zero(),
             theme.small_style,
         )
-        .align_to(
-            &body,
-            horizontal::Center,
-            vertical::Center,
-        )
+        .align_to(&body, horizontal::Center, vertical::Center)
         .draw(draw_target)
         .ok();
 

@@ -7,22 +7,22 @@ pub use log;
 
 // embedded utils
 //------------------------------------------------------------------------------
+pub use embedded_graphics;
 pub use embedded_hal;
 pub use embedded_hal_async;
 pub use embedded_hal_bus;
-pub use static_cell;
-pub use heapless;
-pub use embedded_graphics;
 pub use embedded_layout;
+pub use heapless;
+pub use static_cell;
 //------------------------------------------------------------------------------
 
 // embassy RTOS support
 //------------------------------------------------------------------------------
-pub use embassy_executor;
-pub use embassy_time;
 pub use embassy_embedded_hal;
-pub use embassy_sync;
+pub use embassy_executor;
 pub use embassy_futures;
+pub use embassy_sync;
+pub use embassy_time;
 pub use embassy_usb;
 //------------------------------------------------------------------------------
 

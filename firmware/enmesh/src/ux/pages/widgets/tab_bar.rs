@@ -33,7 +33,13 @@ impl<const TAB_COUNT: usize> crate::ux::pages::View for TabBar<TAB_COUNT> {
             .stroke_color(Rgb888::WHITE)
             .fill_color(Rgb888::WHITE)
             .build();
-        let unselected_tab = Rectangle::new(Point::zero(), Size{width: tab_size, height: tab_size})
+        let unselected_tab = Rectangle::new(
+            Point::zero(),
+            Size {
+                width: tab_size,
+                height: tab_size,
+            },
+        )
         .into_styled(unselected_style);
         let mut tabs = [unselected_tab; TAB_COUNT];
 
@@ -43,7 +49,13 @@ impl<const TAB_COUNT: usize> crate::ux::pages::View for TabBar<TAB_COUNT> {
             .stroke_color(Rgb888::WHITE)
             .fill_color(Rgb888::BLACK)
             .build();
-        tabs[self.current_tab] = Rectangle::new(Point::zero(), Size{width: tab_size, height: tab_size})
+        tabs[self.current_tab] = Rectangle::new(
+            Point::zero(),
+            Size {
+                width: tab_size,
+                height: tab_size,
+            },
+        )
         .into_styled(selected_style);
 
         LinearLayout::horizontal(Views::new(&mut tabs))
@@ -86,8 +98,7 @@ impl<const TAB_COUNT: usize> crate::ux::pages::View for TabBar<TAB_COUNT> {
             crate::ux::HidEvent::Previous => {
                 if self.current_tab > 0 {
                     self.current_tab -= 1;
-                }
-                else {
+                } else {
                     self.current_tab = TAB_COUNT - 1;
                 }
                 self.needs_refresh = true;

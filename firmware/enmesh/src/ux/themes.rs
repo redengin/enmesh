@@ -23,11 +23,9 @@ pub trait ThemeForColor {
     fn theme(screen_size: Size) -> Theme<'static>;
 }
 
-
 /// provide monochrome support
 impl ThemeForColor for BinaryColor {
-    fn theme(screen_size: Size) -> Theme<'static>
-    {
+    fn theme(screen_size: Size) -> Theme<'static> {
         // default theme WHITE text on BLACK background
         let color = Rgb888::WHITE;
         let background = Rgb888::BLACK;
@@ -59,8 +57,7 @@ impl ThemeForColor for BinaryColor {
 
 /// provide monochrome support
 impl ThemeForColor for Rgb888 {
-    fn theme(screen_size: Size) -> Theme<'static>
-    {
+    fn theme(screen_size: Size) -> Theme<'static> {
         // default theme WHITE text on BLACK background
         let color = Rgb888::WHITE;
         let background = Rgb888::BLACK;

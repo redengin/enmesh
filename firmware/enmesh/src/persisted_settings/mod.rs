@@ -62,21 +62,19 @@ impl PersistedSettingsManager {
             drop(global_state_lock);
 
             // persist changed settings
-            let needs_update =
-                if let Some(persisted_settings) = &self.persisted_settings
-                {
-                    persisted_settings.settings != active_settings
-                }
-                else {
-                    true
-                };
+            let needs_update = if let Some(persisted_settings) = &self.persisted_settings {
+                persisted_settings.settings != active_settings
+            } else {
+                true
+            };
 
             if needs_update {
                 // persist the new settings under the next id
                 let id = if let Some(persisted_settings) = &self.persisted_settings {
                     persisted_settings.id + 1
-                }
-                else { 0 };
+                } else {
+                    0
+                };
 
                 // store the new settings on partition A
                 if let Some(ref mut partition) = settings_partition_a {
@@ -88,7 +86,10 @@ impl PersistedSettingsManager {
                 }
 
                 // memo our new persisted settings
-                self.persisted_settings = Some(PersistedSettings{id, settings: active_settings});
+                self.persisted_settings = Some(PersistedSettings {
+                    id,
+                    settings: active_settings,
+                });
             }
 
             // wait for the next period
@@ -238,7 +239,7 @@ impl PersistedSettings {
                 );
             }
         }
-        
+
         // write the header to storage
         PersistedSettingsHeader::store(settings_partition);
 

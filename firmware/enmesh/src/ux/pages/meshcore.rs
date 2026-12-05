@@ -28,42 +28,89 @@ impl View for MeshCore {
         // show the information
         let _ = LinearLayout::vertical(
             Chain::new(Text::new("MeshCore", Point::zero(), theme.text_style))
-            .append(Chain::new(
-                LinearLayout::horizontal(
-                    Chain::new(Text::new("Freq:", Point::zero(), theme.text_style))
-                    .append(Text::new(model.settings.meshcore_settings.lora_config.modulation_config.frequency_hz.to_string().as_str(), Point::zero(), theme.text_style))
-                )
-                .with_spacing(FixedMargin(5))
-                .arrange(),
-            ))
-            .append(Chain::new(
-                LinearLayout::horizontal(
-                    Chain::new(Text::new("Bandwidth:", Point::zero(), theme.text_style))
-                    .append(Text::new(model.settings.meshcore_settings.lora_config.modulation_config.bandwidth.hz().to_string().as_str(), Point::zero(), theme.text_style))
-                )
-                .with_spacing(FixedMargin(5))
-                .arrange(),
-            ))
-            .append(Chain::new(
-                LinearLayout::horizontal(
-                    Chain::new(Text::new("Spreading:", Point::zero(), theme.text_style))
-                    .append(Text::new(model.settings.meshcore_settings.lora_config.modulation_config.spreading_factor.factor().to_string().as_str(), Point::zero(), theme.text_style))
-                )
-                .with_spacing(FixedMargin(5))
-                .arrange(),
-            ))
-            .append(Chain::new(
-                LinearLayout::horizontal(
-                    Chain::new(Text::new("Coding Rate:", Point::zero(), theme.text_style))
-                    .append(Text::new(model.settings.meshcore_settings.lora_config.modulation_config.coding_rate.denom().to_string().as_str(), Point::zero(), theme.text_style))
-                )
-                .with_spacing(FixedMargin(5))
-                .arrange(),
-            ))
+                .append(Chain::new(
+                    LinearLayout::horizontal(
+                        Chain::new(Text::new("Freq:", Point::zero(), theme.text_style)).append(
+                            Text::new(
+                                model
+                                    .settings
+                                    .meshcore_settings
+                                    .lora_config
+                                    .modulation_config
+                                    .frequency_hz
+                                    .to_string()
+                                    .as_str(),
+                                Point::zero(),
+                                theme.text_style,
+                            ),
+                        ),
+                    )
+                    .with_spacing(FixedMargin(5))
+                    .arrange(),
+                ))
+                .append(Chain::new(
+                    LinearLayout::horizontal(
+                        Chain::new(Text::new("Bandwidth:", Point::zero(), theme.text_style))
+                            .append(Text::new(
+                                model
+                                    .settings
+                                    .meshcore_settings
+                                    .lora_config
+                                    .modulation_config
+                                    .bandwidth
+                                    .hz()
+                                    .to_string()
+                                    .as_str(),
+                                Point::zero(),
+                                theme.text_style,
+                            )),
+                    )
+                    .with_spacing(FixedMargin(5))
+                    .arrange(),
+                ))
+                .append(Chain::new(
+                    LinearLayout::horizontal(
+                        Chain::new(Text::new("Spreading:", Point::zero(), theme.text_style))
+                            .append(Text::new(
+                                model
+                                    .settings
+                                    .meshcore_settings
+                                    .lora_config
+                                    .modulation_config
+                                    .spreading_factor
+                                    .factor()
+                                    .to_string()
+                                    .as_str(),
+                                Point::zero(),
+                                theme.text_style,
+                            )),
+                    )
+                    .with_spacing(FixedMargin(5))
+                    .arrange(),
+                ))
+                .append(Chain::new(
+                    LinearLayout::horizontal(
+                        Chain::new(Text::new("Coding Rate:", Point::zero(), theme.text_style))
+                            .append(Text::new(
+                                model
+                                    .settings
+                                    .meshcore_settings
+                                    .lora_config
+                                    .modulation_config
+                                    .coding_rate
+                                    .denom()
+                                    .to_string()
+                                    .as_str(),
+                                Point::zero(),
+                                theme.text_style,
+                            )),
+                    )
+                    .with_spacing(FixedMargin(5))
+                    .arrange(),
+                )),
         )
         .arrange()
         .draw(draw_target);
-
 
         // memo the current state
         // self.last_wifi_status = model.wifi_status;
@@ -95,4 +142,3 @@ impl View for MeshCore {
         }
     }
 }
-

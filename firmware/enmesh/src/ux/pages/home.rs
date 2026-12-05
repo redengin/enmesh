@@ -122,8 +122,7 @@ impl View for Home {
         {
             self.refresh(draw_target, theme, model);
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }

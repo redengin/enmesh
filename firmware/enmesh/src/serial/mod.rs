@@ -74,7 +74,6 @@ pub async fn run(
     }
 }
 
-
 async fn handle_command<'a>(
     _global_state: &'static RwLock<NoopRawMutex, crate::State>,
     command: &'a str,
@@ -87,7 +86,6 @@ async fn handle_command<'a>(
 
     Err("not implemented")
 }
-
 
 pub trait Serial {
     #![allow(async_fn_in_trait)]

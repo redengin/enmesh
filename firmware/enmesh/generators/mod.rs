@@ -17,7 +17,7 @@ pub fn svg_generate(svg_file: &std::path::Path, dir: &std::path::Path, mod_rs: &
     let usvg_opt = resvg::usvg::Options::default();
     let svg_tree = resvg::usvg::Tree::from_data(&svg_data, &usvg_opt).unwrap();
 
-    // add a new-line 
+    // add a new-line
     mod_rs.write_all(b"\n").unwrap();
 
     // create the qoi data and rust interfaces
