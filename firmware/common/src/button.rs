@@ -1,5 +1,5 @@
 //! # Button Abstraction
-//! 
+//!
 //! provides support for buttons of either ACTIVE-HIGH or ACTIVE-LOW
 
 pub trait ButtonState {
