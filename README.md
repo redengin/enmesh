@@ -1,3 +1,5 @@
+[![tests](https://github.com/redengin/enmesh/actions/workflows/tests.yml/badge.svg)](https://github.com/redengin/enmesh/actions/workflows/tests.yml)
+
 What is Enmesh?
 ================================================================================
 Enmesh is an all Rust implementation for Mesh LoRa.

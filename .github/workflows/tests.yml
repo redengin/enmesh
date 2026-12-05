@@ -21,4 +21,4 @@ jobs:
 
       # The Reticulum tests use the std feature.
       - name: Run the tests
-        run: cargo test --locked --workspace --features reticulum/std
+        run: cargo test --locked --workspace

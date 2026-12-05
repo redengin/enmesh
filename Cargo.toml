@@ -6,9 +6,6 @@
 [workspace]
 resolver = "3"
 members = [
-    "MeshCore",
-    "Meshtastic",
-    "Reticulum",
     "firmware/common",
     "firmware/common/src/epd",
     "firmware/enmesh",
