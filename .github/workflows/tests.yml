@@ -24,5 +24,7 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           components: rustfmt
+      - name: Provide SDL2 (required for firmware UX demos)
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
       - name: Rustfmt Check
         uses: actions-rust-lang/rustfmt@v1
