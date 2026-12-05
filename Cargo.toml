@@ -13,5 +13,4 @@ members = [
 exclude = [
     "firmware/boards/heltec_esp32",
     "firmware/soc/esp32",
-    "firmware/common/src/epd/examples/esp32s3",
 ]
