@@ -10,17 +10,6 @@
 /// - defmt isn't used, as the serial port is used for CLI configuration
 pub use log;
 
-// embedded primitives
-//------------------------------------------------------------------------------
-pub use embedded_graphics;
-pub use embedded_hal;
-pub use embedded_hal_async;
-pub use embedded_hal_bus;
-pub use embedded_layout;
-pub use heapless;
-pub use static_cell;
-//------------------------------------------------------------------------------
-
 // embassy RTOS support
 //------------------------------------------------------------------------------
 pub use embassy_embedded_hal;
@@ -37,12 +26,6 @@ pub use lora_modulation;
 pub use lora_phy;
 //------------------------------------------------------------------------------
 
-// hardware support
-//------------------------------------------------------------------------------
-pub mod button;
-pub mod led;
-//------------------------------------------------------------------------------
-
 // graphics support
 //------------------------------------------------------------------------------
 pub use display_interface;
@@ -53,3 +36,21 @@ pub use tinyqoi;
 // bluetooth support
 //------------------------------------------------------------------------------
 pub use trouble_host;
+//------------------------------------------------------------------------------
+
+// embedded primitives
+//------------------------------------------------------------------------------
+pub use embedded_graphics;
+pub use embedded_hal;
+pub use embedded_hal_async;
+pub use embedded_hal_bus;
+pub use embedded_layout;
+pub use heapless;
+pub use static_cell;
+//------------------------------------------------------------------------------
+
+// hardware support
+//------------------------------------------------------------------------------
+pub mod button;
+pub mod led;
+//------------------------------------------------------------------------------
