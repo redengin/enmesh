@@ -2,7 +2,6 @@
 //!
 //! provides support for LEDs of either ACTIVE_HIGH or ACTIVE-LOW
 
-
 pub trait LedState {
     type Error;
     fn on(&mut self) -> Result<(), Self::Error>;
