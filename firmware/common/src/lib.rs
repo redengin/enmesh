@@ -4,7 +4,7 @@
 //!
 
 // firmware runs in no_std environments
-#![no_std]
+#![cfg_attr(not(test), no_std)]
 
 /// provide logging
 /// - defmt isn't used, as the serial port is used for CLI configuration
