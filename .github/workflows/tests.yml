@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - name: adding coverage support
+        run: rustup component add llvm-tools-preview && cargo install cargo-llvm-cov
       - name: Provide SDL2 (required for firmware UX demos)
         run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
-      - run: cargo test --locked
+      - run: cargo llvm-cov --locked
 
   # Check formatting with rustfmt
   formatting:
