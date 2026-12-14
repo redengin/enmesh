@@ -5,12 +5,14 @@ use common::*;
 use log::*;
 const TAG: &str = "[enmesh_storage]";
 
-pub struct EnmeshStorage {
+/// Abstraction of on-chip flash
+/// (see partitioncs.csv for partition information)
+pub struct OnchipStorage {
     pub settings_partition_a: Option<Partition>,
     pub settings_partition_b: Option<Partition>,
     pub data_partition: Option<Partition>,
 }
-impl EnmeshStorage {
+impl OnchipStorage {
     pub fn open(flash: esp_hal::peripherals::FLASH<'static>) -> Self {
         // get the partition table
         let mut flash_storage =
@@ -73,14 +75,15 @@ impl EnmeshStorage {
     }
 }
 
+use embassy_sync::blocking_mutex::raw::{CriticalSectionRawMutex, RawMutex};
+/// esp_hal only supports one flash operation at a time
+static FLASH_MUTEX: CriticalSectionRawMutex = CriticalSectionRawMutex::new();
+
+/// abstraction for on-chip partition
 pub struct Partition {
     pub address: usize,
     pub capacity: usize,
 }
-
-// create a mutex for accessing flash storage
-use embassy_sync::blocking_mutex::raw::{CriticalSectionRawMutex, RawMutex};
-static FLASH_MUTEX: CriticalSectionRawMutex = CriticalSectionRawMutex::new();
 
 impl enmesh_firmware::storage::Storage for Partition {
     fn capacity(&self) -> usize {
@@ -167,11 +170,12 @@ impl enmesh_firmware::storage::Storage for Partition {
         if (start_sector + sector_count) * self.sector_size() > self.capacity {
             return Err(esp_storage::FlashStorageError::OutOfBounds);
         }
-        let first_sector = (self.address / self.sector_size()) + start_sector;
-        let last_sector = first_sector + sector_count;
+        let actual_sector = (self.address / self.sector_size()) + start_sector;
+        let upto_sector = actual_sector + sector_count;
         unsafe {
+            debug!("{TAG} erasing sectors {}..{}", actual_sector, upto_sector);
             FLASH_MUTEX.lock(|| {
-                for sector in first_sector..last_sector {
+                for sector in actual_sector..upto_sector {
                     let _ = esp_storage::ll::spiflash_erase_sector(sector as u32);
                 }
             });

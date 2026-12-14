@@ -273,6 +273,7 @@ dependencies = [
  "embedded-hal-async",
  "embedded-hal-bus",
  "embedded-layout",
+ "embedded-storage",
  "heapless 0.9.3",
  "log",
  "lora-modulation",
@@ -955,11 +956,7 @@ version = "0.1.0"
 dependencies = [
  "common",
  "generated",
- "meshcore",
- "meshtastic",
  "postcard",
- "qoi",
- "resvg",
  "serde",
 ]
 
@@ -1551,6 +1548,8 @@ name = "generated"
 version = "0.0.0"
 dependencies = [
  "common",
+ "qoi",
+ "resvg",
 ]
 
 [[package]]
@@ -1918,22 +1917,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "meshcore"
-version = "0.1.0"
-dependencies = [
- "static_cell",
- "trouble-host",
-]
-
-[[package]]
-name = "meshtastic"
-version = "0.1.0"
-dependencies = [
- "static_cell",
- "trouble-host",
 ]
 
 [[package]]
@@ -2561,7 +2544,6 @@ name = "soc-esp32"
 version = "0.1.0"
 dependencies = [
  "common",
- "embedded-storage",
  "enmesh-firmware",
  "esp-alloc",
  "esp-backtrace",

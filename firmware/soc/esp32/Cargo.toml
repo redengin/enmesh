@@ -7,7 +7,6 @@ publish = false
 
 [dependencies]
 common = { path = "../../common" }
-embedded-storage = "*"
 enmesh-firmware = { path = "../../enmesh" }
 
 # ESP32 crates
@@ -26,6 +25,10 @@ enmesh-firmware = { path = "../../enmesh" }
 
 # ESP32 cargo using git (rather than cargo version)
 # - as cargo release isn't great for WiFi/Bluetooth
+[dependencies.esp-bootloader-esp-idf]
+git = "https://github.com/esp-rs/esp-hal"
+features = ["embedded-storage"]
+
 [dependencies.esp-hal]
 git = "https://github.com/esp-rs/esp-hal"
 # features = ["log-04", "unstable"]
@@ -54,16 +57,16 @@ git = "https://github.com/esp-rs/esp-hal"
 [dependencies.esp-radio]
 git = "https://github.com/esp-rs/esp-hal"
 features = ["unstable", "ble", "wifi"]
-# alloc required by esp-radio
+
 [dependencies.esp-alloc]
 git = "https://github.com/esp-rs/esp-hal"
 features = [
     # "internal-heap-stats",  # used to debug memory leaks in esp32 HAL radio
 ]
-# support reclaiming bootloader RAM for esp-alloc
-[dependencies.esp-bootloader-esp-idf]
-git = "https://github.com/esp-rs/esp-hal"
-features = ["embedded-storage"]
+
+[profile.dev.package.esp-storage]
+# esp-storage must be compiled with optimization
+opt-level = 3
 
 [features]
 

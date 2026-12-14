@@ -1,22 +1,30 @@
-#![no_std]
-// required by esp rust toolchain
+//! # Bare-metal HAL for all Espressif ESP32 devices
+//! https://docs.rs/esp-hal/latest/esp_hal/
+//!
+//! [embassy.rs](https://github.com/embassy-rs/embassy) support
+//!
+
+// firmware runs in no_std environments
+#![cfg_attr(not(test), no_std)]
+
+// populates the application descriptor of esp32 bootloader
 esp_bootloader_esp_idf::esp_app_desc!();
 
-// re-export shared crates
+// re-export esp32 crates
+pub use esp_alloc;
+pub use esp_backtrace;
+pub use esp_bootloader_esp_idf;
 pub use esp_hal;
 pub use esp_println;
-pub use esp_backtrace;
+pub use esp_radio;
 pub use esp_rtos;
 pub use esp_storage;
-pub use esp_radio;
-pub use esp_alloc;
-pub use esp_bootloader_esp_idf;
+
+/// provide onchip storage
+pub mod onchip_storage;
 
 // provide the shared crates via re-export
 use common::*;
-
-/// provide enmesh storage support
-pub mod enmesh_storage;
 
 /// provide logging timestamps
 #[unsafe(no_mangle)]
@@ -28,7 +36,7 @@ pub extern "Rust" fn _esp_println_timestamp() -> u64 {
 }
 
 /// provide a less verbose panic handler
-#[cfg(not(feature="esp-backtrace-panic"))]
+#[cfg(not(feature = "esp-backtrace-panic"))]
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo) -> ! {
     // provide logging primitives
@@ -50,48 +58,53 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
         let delay = esp_hal::delay::Delay::new();
         delay.delay_millis(1000);
 
-        // if release build, reset to resume mission
+        // if release build, soft-reboot the system
         #[cfg(not(debug_assertions))]
         esp_hal::system::software_reset()
     }
 }
 
-/// provide 64K heap (reclaimed from bootloader)
+/// reclaim bootloader RAM to provide 64K heap
 pub fn init_heap() {
     use esp_hal::ram;
     esp_alloc::heap_allocator!(#[ram(reclaimed)] size: 64 * 1024);
 }
 
-
+/// Configure pin as an InputPin
 #[macro_export]
-macro_rules!  InputPin {
+macro_rules! InputPin {
     ($pin:expr) => {
         esp_hal::gpio::Input::new($pin, esp_hal::gpio::InputConfig::default())
     };
 }
+
+/// Configure pin as an OutputPin
 #[macro_export]
-macro_rules!  OutputPin {
+macro_rules! OutputPin {
     ($pin:expr) => {
-        esp_hal::gpio::Output::new($pin, esp_hal::gpio::Level::Low, esp_hal::gpio::OutputConfig::default())
+        esp_hal::gpio::Output::new(
+            $pin,
+            esp_hal::gpio::Level::Low,
+            esp_hal::gpio::OutputConfig::default(),
+        )
     };
     ($pin:expr, $level:expr) => {
         esp_hal::gpio::Output::new($pin, $level, esp_hal::gpio::OutputConfig::default())
     };
 }
-#[macro_export]
-macro_rules!  FlexPin {
-    ($pin:expr) => {
-        {
-            let mut pin = esp_hal::gpio::Flex::new($pin);
-            // configure pin for both input and output
-            pin.apply_output_config(
-                &esp_hal::gpio::OutputConfig::default()
-                    .with_drive_mode(esp_hal::gpio::DriveMode::OpenDrain),
-            );
-            pin.set_input_enable(true);
-            pin.set_output_enable(true);
 
-            pin
-        }
-    };
+/// Configure pin for use as both an InputPin and OutputPin
+#[macro_export]
+macro_rules! FlexPin {
+    ($pin:expr) => {{
+        let mut pin = esp_hal::gpio::Flex::new($pin);
+        pin.apply_output_config(
+            &esp_hal::gpio::OutputConfig::default()
+                .with_drive_mode(esp_hal::gpio::DriveMode::OpenDrain),
+        );
+        pin.set_input_enable(true);
+        pin.set_output_enable(true);
+
+        pin
+    }};
 }

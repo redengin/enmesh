@@ -262,6 +262,7 @@ dependencies = [
  "embedded-hal-async",
  "embedded-hal-bus",
  "embedded-layout",
+ "embedded-storage",
  "heapless 0.9.4",
  "log",
  "lora-modulation",

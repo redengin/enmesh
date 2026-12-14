@@ -13,7 +13,7 @@
 
 # settings used for ota update app
 # required by esp_hal (must be at least one sector)
-#settings_ota,       data,   nvs,        ,         4K,
+#settings_ota,       data,   nvs,       ,         4K,
 # partitions for app (names required by esp_hal)
 # bootloader handles switching between upon boot
 # TODO determine the expected app size

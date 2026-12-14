@@ -8,40 +8,42 @@ publish = false
 [dependencies]
 log = "*"
 
-# embedded utils
+# embedded primitives
 #-------------------------------------------------------------------------------
+heapless = { version = "*", features = ["ufmt"] }
+static_cell = "*"
 embedded-hal = "*"
 embedded-hal-async = "*"
 embedded-hal-bus = { version = "*", features = ["async"] }
-static_cell = "*"
-heapless = { version = "*", features = ["ufmt"] }
-embedded-graphics = "*"
-embedded-layout = "*"
+embedded-storage = "*"
 #-------------------------------------------------------------------------------
 
-# use the embassy RTOS
+# embassy RTOS support
 #-------------------------------------------------------------------------------
+embassy-embedded-hal = "*"
 embassy-executor = { version = "*", features = ["log"] }
 embassy-time = { version = "*", features = ["log"] }
-embassy-embedded-hal = "*"
 embassy-sync = { version = "*", features = ["log"] }
 embassy-futures = { version = "*", features = ["log"] }
 embassy-usb = { version = "*", features = ["log"] }
 #-------------------------------------------------------------------------------
 
-# Hardware drivers
+# LoRa support
 #-------------------------------------------------------------------------------
-# provide LORA radio drivers
 lora-modulation = { version = "*", features = ["serde"] }
 lora-phy = "*"
+#-------------------------------------------------------------------------------
 
-# screen support
+# graphics support
+#-------------------------------------------------------------------------------
+embedded-graphics = "*"
+embedded-layout = "*"
 display-interface = "*"
 profont = "*"
 tinyqoi = "*"
 #-------------------------------------------------------------------------------
 
-# provide BLE Host
+# bluetooth support
 #-------------------------------------------------------------------------------
 trouble-host = { version = "*", features = [
     "log",
@@ -55,6 +57,7 @@ trouble-host = { version = "*", features = [
 #-------------------------------------------------------------------------------
 
 [dev-dependencies]
+# development tools
 #-------------------------------------------------------------------------------
 mockall = "*"
 #-------------------------------------------------------------------------------

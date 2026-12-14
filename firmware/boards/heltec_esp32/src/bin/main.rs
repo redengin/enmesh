@@ -138,7 +138,7 @@ async fn main(spawner: embassy_executor::Spawner) {
     // create the tasks
     //================================================================================
     debug!("starting Persisted Settings task...");
-    let mut storage = soc_esp32::enmesh_storage::EnmeshStorage::open(peripherals.FLASH);
+    let mut storage = soc_esp32::onchip_storage::OnchipStorage::open(peripherals.FLASH);
     let persisted_settings_manager =
         enmesh_firmware::persisted_settings::PersistedSettingsManager::init(
             global_state,
@@ -200,8 +200,8 @@ async fn main(spawner: embassy_executor::Spawner) {
 async fn task_persisted_settings(
     global_state: &'static RwLock<NoopRawMutex, enmesh_firmware::State>,
     mut persisted_settings_manager: enmesh_firmware::persisted_settings::PersistedSettingsManager,
-    mut settings_partition_a: Option<enmesh_storage::Partition>,
-    mut settings_partition_b: Option<enmesh_storage::Partition>,
+    mut settings_partition_a: Option<onchip_storage::Partition>,
+    mut settings_partition_b: Option<onchip_storage::Partition>,
 ) {
     persisted_settings_manager
         .run(
