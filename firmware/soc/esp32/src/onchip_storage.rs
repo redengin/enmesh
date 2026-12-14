@@ -154,6 +154,7 @@ impl enmesh_firmware::storage::Storage for Partition {
         Ok(())
     }
 
+    /// erase the entire partition
     fn erase(&mut self) -> Result<(), Self::StorageError> {
         let sector_count = self.capacity / self.sector_size();
         self.erase_sectors(0, sector_count)

@@ -1,17 +1,20 @@
+//! # Heltec Platform Support
+//! (see Cargo.toml **features** to choose platform)
+
 #![no_std]
 #![no_main]
 
 /// provide the shared crates via re-export
 use common::*;
 
-/// provide logging primitives from
+/// provide logging primitives
 use log::*;
 
 /// provide enmesh firmware primitives
 use enmesh_firmware::prelude::*;
 
-/// provide access to esp32 hardware
-use soc_esp32::*; // (provides the panic handler)
+/// provide access to esp32 hardware (and panic handler)
+use soc_esp32::*;
 
 /// provide task implementations
 mod tasks;
@@ -26,7 +29,7 @@ async fn main(spawner: embassy_executor::Spawner) {
         // use default clock tickrate to save power
         esp_hal::init(esp_hal::Config::default())
     } else {
-        // use max clock tickrate to support WiFI/BLE
+        // max clock tickrate required for WiFI/BLE
         esp_hal::init(esp_hal::Config::default().with_cpu_clock(esp_hal::clock::CpuClock::max()))
     };
 
@@ -147,7 +150,7 @@ async fn main(spawner: embassy_executor::Spawner) {
         )
         .await;
     spawner.spawn(
-        task_persisted_settings(
+        tasks::settings::task_persisted_settings(
             global_state,
             persisted_settings_manager,
             storage.settings_partition_a,
@@ -193,23 +196,4 @@ async fn main(spawner: embassy_executor::Spawner) {
     //--------------------------------------------------------------------------------
 
     info!("enmesh firmware running...");
-}
-
-/// Thread to periodically update the persistent storage
-#[embassy_executor::task]
-async fn task_persisted_settings(
-    global_state: &'static RwLock<NoopRawMutex, enmesh_firmware::State>,
-    mut persisted_settings_manager: enmesh_firmware::persisted_settings::PersistedSettingsManager,
-    mut settings_partition_a: Option<onchip_storage::Partition>,
-    mut settings_partition_b: Option<onchip_storage::Partition>,
-) {
-    persisted_settings_manager
-        .run(
-            global_state,
-            settings_partition_a.as_mut(),
-            settings_partition_b.as_mut(),
-        )
-        .await;
-
-    error!("Persisted Settings task ended");
 }
