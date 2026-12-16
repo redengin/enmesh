@@ -1,21 +1,19 @@
-// provide the common crates via re-export
-use common::*;
-
-// provide logging primitives
-use log::*;
+// provide the enmesh primitives
+use crate::prelude::*;
 const TAG: &str = "[Settings]";
 
 // provide the serialization traits
 use serde::{Deserialize, Serialize};
 
+// provide bluetooth support
+use common::trouble_host;
+
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Settings {
+    // TODO Mesh LoRa settings
     pub ux_settings: UxSettings,
-
     pub ble_settings: BleSettings,
-
-    pub meshtastic_settings: MeshtasticSettings,
-    pub meshcore_settings: MeshCoreSettings,
+    // TODO WiFi settings
 }
 
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
@@ -56,23 +54,23 @@ impl BleSettings {
     }
 }
 
-#[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
-pub struct MeshtasticSettings {
-    /// if enabled, the LoRa task will handle Meshtastic
-    pub enabled: bool,
-    pub lora_config: crate::lora::EnmeshLoRaConfig,
-    /// determines how non-volatile storage to allocate to Meshtastic packets
-    /// 0 - none, 100 - maximum storage
-    pub storage_weight: u8,
-}
+// #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
+// pub struct MeshtasticSettings {
+//     /// if enabled, the LoRa task will handle Meshtastic
+//     pub enabled: bool,
+//     pub lora_config: crate::lora::EnmeshLoRaConfig,
+//     /// determines how non-volatile storage to allocate to Meshtastic packets
+//     /// 0 - none, 100 - maximum storage
+//     pub storage_weight: u8,
+// }
 
-#[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
-pub struct MeshCoreSettings {
-    /// if enabled, the LoRa task will handle MeshCore
-    pub enabled: bool,
-    pub lora_config: crate::lora::EnmeshLoRaConfig,
+// #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
+// pub struct MeshCoreSettings {
+//     /// if enabled, the LoRa task will handle MeshCore
+//     pub enabled: bool,
+//     pub lora_config: crate::lora::EnmeshLoRaConfig,
 
-    /// determines how non-volatile storage to allocate to Meshtastic packets
-    /// 0 - none, 100 - maximum storage
-    pub storage_weight: u8,
-}
+//     /// determines how non-volatile storage to allocate to Meshtastic packets
+//     /// 0 - none, 100 - maximum storage
+//     pub storage_weight: u8,
+// }
