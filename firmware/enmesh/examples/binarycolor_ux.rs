@@ -1,6 +1,5 @@
 //! # Demonstration of single color displays
 
-
 // provide the shared crates via re-export
 use common::*;
 
