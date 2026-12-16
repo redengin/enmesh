@@ -1,9 +1,3 @@
-// provide the shared crates via re-export
-use common::*;
-
-// provide logging primitives
-use log::*;
-
 // provide scheduling primitives
 use enmesh_firmware::prelude::*;
 

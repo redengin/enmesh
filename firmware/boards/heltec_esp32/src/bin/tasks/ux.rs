@@ -1,5 +1,4 @@
-/// provide the shared crates via re-export
-use common::*;
+use common::{button::Button, led::Led};
 
 /// provide enmesh firmware primitives
 use enmesh_firmware::prelude::*;
@@ -46,10 +45,10 @@ pub async fn task_ux(
     ux_io: UxIo,
 ) {
     // create the button
-    let button = button::Button::active_low(ux_io.button);
+    let button = Button::active_low(ux_io.button);
 
     // create the led
-    let led = led::Led::active_high(ux_io.led);
+    let led = Led::active_high(ux_io.led);
 
     // create the screen driver
     //================================================================================

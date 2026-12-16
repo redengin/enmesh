@@ -1,17 +1,15 @@
-// provide the shared crates via re-export
-use common::*;
+use common::lora_phy;
+use common::static_cell;
+use common::embassy_sync::mutex::Mutex;
+use common::embassy_embedded_hal;
 
-// provide logging primitives
-use log::*;
+// provide scheduling primitives
+use enmesh_firmware::prelude::*;
 
 // provide access to esp32 hardware
 use soc_esp32::*;
 
-// provide scheduling primitives
-use embassy_sync::mutex::Mutex;
-use enmesh_firmware::prelude::*;
-
-/// static LoRa radio SPI bus
+/// LoRa radio SPI bus
 static LORA_SPI_BUS: static_cell::StaticCell<
     Mutex<NoopRawMutex, esp_hal::spi::master::Spi<'static, esp_hal::Async>>,
 > = static_cell::StaticCell::new();

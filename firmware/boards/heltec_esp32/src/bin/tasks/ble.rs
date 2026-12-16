@@ -1,14 +1,10 @@
-// provide the shared crates via re-export
-use common::*;
-
-// provide access to esp32 hardware
-use soc_esp32::*;
-
-// provide logging primitives
-use log::*;
+use common::trouble_host;
 
 // provide scheduling primitives
 use enmesh_firmware::prelude::*;
+
+// provide access to esp32 hardware
+use soc_esp32::*;
 
 #[embassy_executor::task]
 pub async fn task_ble_companion(

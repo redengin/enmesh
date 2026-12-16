@@ -4,12 +4,6 @@
 #![no_std]
 #![no_main]
 
-/// provide the shared crates via re-export
-use common::*;
-
-/// provide logging primitives
-use log::*;
-
 /// provide enmesh firmware primitives
 use enmesh_firmware::prelude::*;
 

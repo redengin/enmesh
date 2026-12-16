@@ -1,14 +1,8 @@
-// provide the shared crates via re-export
-use common::*;
+// provide scheduling primitives
+use enmesh_firmware::prelude::*;
 
 // provide access to esp32 hardware
 use soc_esp32::*;
-
-// provide logging primitives
-use log::*;
-
-// provide scheduling primitives
-use enmesh_firmware::prelude::*;
 
 /// Thread to periodically update the persistent storage
 #[embassy_executor::task]

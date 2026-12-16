@@ -10,10 +10,10 @@ extern crate alloc;
 
 /// provide primitives necessary to use enmesh firmware
 pub mod prelude {
+    pub use common::log::*;
     pub use common::embassy_sync::blocking_mutex::raw::NoopRawMutex;
     pub use common::embassy_sync::rwlock::RwLock;
     pub use common::embassy_time::{Delay, Duration, Instant, Ticker, Timer};
-    pub use common::log::*;
 }
 
 /// globally shared state (settings, status, etc.)

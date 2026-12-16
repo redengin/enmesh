@@ -1,14 +1,8 @@
-// provide the shared crates via re-export
-use common::*;
-
-// provide logging primitives
-use log::*;
+// provide scheduling primitives
+use enmesh_firmware::prelude::*;
 
 // use soc crate (it provides the panic handler)
 use soc_esp32::*;
-
-// provide scheduling primitives
-use enmesh_firmware::prelude::*;
 
 #[embassy_executor::task]
 pub async fn task_wifi_bridge(
