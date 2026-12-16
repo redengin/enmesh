@@ -13,7 +13,7 @@ pub struct Settings {
     // TODO Mesh LoRa settings
     pub ux_settings: UxSettings,
     pub ble_settings: BleSettings,
-    // TODO WiFi settings
+    pub wifi_settings: WiFiSettings,
 }
 
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
@@ -52,6 +52,11 @@ impl BleSettings {
         self.oldest_bond_index = (self.oldest_bond_index + 1) % MAX_BLE_BONDS;
         debug!("{TAG} next oldest bond @ {}", self.oldest_bond_index);
     }
+}
+
+#[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
+pub struct WiFiSettings {
+    // pub password: Option<heapless::string::String<32>>,
 }
 
 // #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
