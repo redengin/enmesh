@@ -1,11 +1,9 @@
-// provide the shared crates via re-export
-use common::*;
+// provide the enmesh primitives
+use crate::prelude::*;
 
-// provide mutex implemntations
-use embassy_sync::blocking_mutex::raw::NoopRawMutex;
-use embassy_sync::rwlock::RwLock;
+use common::static_cell;
 
-/// static shared global State
+/// shared global State
 /// * NoopRawMutex - constrained to single executor
 pub static STATE: static_cell::StaticCell<RwLock<NoopRawMutex, State>> =
     static_cell::StaticCell::new();
@@ -22,7 +20,6 @@ pub struct State {
     pub wifi_status: WiFiStatus,
     pub ble_status: BleStatus,
 
-    /// used by UX for display, set by storage thread
     pub storage_status: StorageStatus,
 }
 impl State {
@@ -47,48 +44,6 @@ impl core::fmt::Display for BatteryState {
         match self {
             Self::NotAvailable => f.write_str("N/A"),
             Self::Available { percent_charged } => f.write_fmt(format_args!("{}", percent_charged)),
-        }
-    }
-}
-
-#[derive(Default, Copy, Clone)]
-pub enum LoRaRadioMode {
-    #[default]
-    Sleep,
-    Standby,
-    Transmit,
-    Receive,
-}
-impl core::fmt::Display for LoRaRadioMode {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            LoRaRadioMode::Sleep => f.write_str("Sleep"),
-            LoRaRadioMode::Standby => f.write_str("Standby"),
-            LoRaRadioMode::Transmit => f.write_str("Transmit"),
-            LoRaRadioMode::Receive => f.write_str("Receive"),
-        }
-    }
-}
-
-#[derive(Default, Copy, Clone, PartialEq)]
-pub enum LoRaProtocol {
-    #[default]
-    Meshtastic,
-    MeshCore,
-}
-impl LoRaProtocol {
-    pub fn next(&self) -> LoRaProtocol {
-        return match self {
-            LoRaProtocol::Meshtastic => LoRaProtocol::MeshCore,
-            LoRaProtocol::MeshCore => LoRaProtocol::Meshtastic,
-        };
-    }
-}
-impl core::fmt::Display for LoRaProtocol {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            LoRaProtocol::Meshtastic => f.write_str("Meshtastic"),
-            LoRaProtocol::MeshCore => f.write_str("MeshCore"),
         }
     }
 }
@@ -140,6 +95,10 @@ pub struct StorageStatus {
 }
 impl StorageStatus {
     pub fn free_percent(&self) -> usize {
-        (100 * (self.capacity - self.used)) / (1 + self.capacity)
+        return if self.capacity <= 0 {
+            0
+        } else {
+            (100 * (self.capacity - self.used)) / self.capacity
+        };
     }
 }
