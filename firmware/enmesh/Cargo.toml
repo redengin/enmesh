@@ -18,12 +18,12 @@ postcard = "*"
 generated = { path = "generated" }
 
 [dev-dependencies]
-# ux example support
+# ux example support (requires SDL library `libsdl2-dev`)
 embedded-graphics-simulator = { version = "*", default-features = false, features = [
     "with-sdl",
 ] }
 
 [features]
 
-# ux choice for demonstrations
-example_ux-large = [] # default is small display
+# use large display size (default is small)
+example_ux-large = []

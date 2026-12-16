@@ -1,4 +1,11 @@
-#![no_std]
+//! # Enmesh Firmware implementation (Hardware Agnostic)
+//! `boards` map hardware and then leverage this crate to run Enmesh
+//! 
+
+// firmware runs in no_std environments
+#![cfg_attr(not(test), no_std)]
+
+// FIXME does this need alloc?
 extern crate alloc;
 
 /// provide primitives necessary to use enmesh firmware
@@ -9,8 +16,7 @@ pub mod prelude {
     pub use common::log::*;
 }
 
-/// globally shared state for firmware
-/// settings, status, etc.
+/// globally shared state (settings, status, etc.)
 pub mod state;
 pub use state::{STATE, State};
 
@@ -20,16 +26,16 @@ pub use settings::Settings;
 pub mod persisted_settings;
 pub mod storage;
 
-/// provide enmesh LoRa support
+/// LoRa protocol implementation
 pub mod lora;
 
-/// provide serial console support
+/// serial console support
 pub mod serial;
 
-/// provide a UX experience
+/// UX experience
 pub mod ux;
 
-/// provide BLE support
+/// BLE support
 pub mod ble;
 
 /// support boards that allow turning off peripherals (i.e. save power)
