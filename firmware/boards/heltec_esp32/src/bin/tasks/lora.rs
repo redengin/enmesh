@@ -8,8 +8,8 @@ use log::*;
 use soc_esp32::*;
 
 // provide scheduling primitives
-use enmesh_firmware::prelude::*;
 use embassy_sync::mutex::Mutex;
+use enmesh_firmware::prelude::*;
 
 /// static LoRa radio SPI bus
 static LORA_SPI_BUS: static_cell::StaticCell<
@@ -51,26 +51,28 @@ pub async fn task_lora(
         embassy_embedded_hal::shared_bus::asynch::spi::SpiDevice::new(lora_spi_bus, lora_io.nss);
 
     debug!("creating LoRa radio instance...");
-    let sx126x_config = lora_phy::sx126x::Config {
-        chip: lora_phy::sx126x::Sx1262,
-        // https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf?page=24
-        // heltec provides TXCO
-        tcxo_ctrl: Some(lora_phy::sx126x::TcxoCtrlVoltage::Ctrl1V7),
-        // https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf#G8.2134805
-        // not used on sx1262 heltec radio
-        use_dcdc: false,
-        // increase the rx sensitivity at the cost of more power (4 mA -> 5-7 mA)
-        rx_boost: true,
-    };
-    let lora_interface = lora_phy::iv::GenericSx126xInterfaceVariant::new(
-        lora_io.reset,
-        lora_io.dio,
-        lora_io.busy,
-        None,
-        None,
-    )
-    .unwrap();
-    let lora_radio = lora_phy::sx126x::Sx126x::new(lora_spi_device, lora_interface, sx126x_config);
+    let lora_radio = lora_phy::sx126x::Sx126x::new(
+        lora_spi_device,
+        lora_phy::iv::GenericSx126xInterfaceVariant::new(
+            lora_io.reset,
+            lora_io.dio,
+            lora_io.busy,
+            None,
+            None,
+        )
+        .unwrap(),
+        lora_phy::sx126x::Config {
+            chip: lora_phy::sx126x::Sx1262,
+            // https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf?page=24
+            // heltec provides TXCO
+            tcxo_ctrl: Some(lora_phy::sx126x::TcxoCtrlVoltage::Ctrl1V7),
+            // https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf#G8.2134805
+            // not used on sx1262 heltec radio
+            use_dcdc: false,
+            // increase the rx sensitivity at the cost of more power (4 mA -> 5-7 mA)
+            rx_boost: !cfg!(feature = "disable-lora-rx-boost"),
+        },
+    );
 
     // handle LoRa (should never return)
     enmesh_firmware::lora::thread::run(global_state, lora_radio).await;

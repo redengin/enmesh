@@ -31,5 +31,5 @@ pub async fn task_ble_companion(
         .expect("invalid mac length");
     enmesh_firmware::ble::run(&global_state, ble_controller, mac).await;
 
-    error!("ble host stopped");
+    error!("bluetooth host stopped");
 }

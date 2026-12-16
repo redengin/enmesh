@@ -30,6 +30,10 @@ disable-ux = [
     # disable screen (to conserve power)
 ]
 
+disable-lora-rx-boost = [
+    # disable LoRa RX boost (to conserve power)
+]
+
 enable-backtrace = [
     # use the esp32_hal panic handler (instead of ours)
     "soc-esp32/esp-backtrace-panic",

@@ -6,7 +6,7 @@ Enmesh firmware for Heltec ESP32 platforms
     * [Toolchain Installation](https://docs.espressif.com/projects/rust/book/getting-started/tooling/index.html) - required to build
     * [ESP-FLASH](https://docs.espressif.com/projects/rust/book/getting-started/tooling/espflash.html) - required to flash (i.e. cargo run)
 
-### Flash the device
+## Flash the device
 ```sh
 cargo run --release --features="<platform name>"
 ```

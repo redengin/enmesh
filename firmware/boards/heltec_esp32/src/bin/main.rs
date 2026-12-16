@@ -182,10 +182,8 @@ async fn main(spawner: embassy_executor::Spawner) {
 
     //--------------------------------------------------------------------------------
     debug!("creating usb serial task...");
-    // hold off on starting up the serial interface so that boot logging completes
+    // hold off on starting up the serial interface (to allow boot logging to complete)
     Timer::after_secs(2).await;
-    // https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf#page=2
-    // configure_usb_serial(&peripherals.GPIO36, &peripherals.GPIO37);
     let usb_serial_io = tasks::usb_serial::UsbSerialIo {
         uart: peripherals.UART0,
         rx: InputPin!(peripherals.GPIO44),
