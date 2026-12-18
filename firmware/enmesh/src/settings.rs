@@ -34,8 +34,6 @@ pub struct BleSettings {
 }
 impl BleSettings {
     /// add a new paired binding
-    /// * if no binding slots are available, replaces the oldest binding slot
-    /// returns the index of the added bond
     pub fn add_binding(&mut self, new_bond: trouble_host::BondInformation) -> usize {
         // replace the oldest
         let index: usize = self.oldest_bond_index.into();

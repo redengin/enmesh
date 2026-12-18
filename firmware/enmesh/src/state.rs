@@ -1,8 +1,10 @@
+//! # Shared state for firmware
+//! 
+
 // provide the enmesh primitives
 use crate::prelude::*;
 
 use common::static_cell;
-
 /// shared global State
 /// * NoopRawMutex - constrained to single executor
 pub static STATE: static_cell::StaticCell<RwLock<NoopRawMutex, State>> =
@@ -12,14 +14,13 @@ pub static STATE: static_cell::StaticCell<RwLock<NoopRawMutex, State>> =
 pub struct State {
     pub firmware_version: &'static str,
 
-    /// settings (persisted in non-volatile memory)
+    /// persisted in non-volatile memory
     pub settings: crate::Settings,
 
+    // dynamic state
     pub battery_state: BatteryState,
-
     pub wifi_status: WiFiStatus,
     pub ble_status: BleStatus,
-
     pub storage_status: StorageStatus,
 }
 impl State {
