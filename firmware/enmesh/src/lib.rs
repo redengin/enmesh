@@ -5,9 +5,6 @@
 // firmware runs in no_std environments
 #![cfg_attr(not(test), no_std)]
 
-// FIXME does this need alloc?
-extern crate alloc;
-
 /// provide primitives necessary to use enmesh firmware
 pub mod prelude {
     pub use common::embassy_sync::blocking_mutex::raw::NoopRawMutex;

@@ -55,7 +55,7 @@ impl View for Home {
                 LinearLayout::horizontal(
                     Chain::new(Text::new("WiFi:", Point::zero(), theme.label_style)).append(
                         Text::new(
-                            model.wifi_status.to_string().as_str(),
+                            heapless::format!(15; "{}", &model.wifi_status).unwrap().as_str(),
                             Point::zero(),
                             theme.text_style,
                         ),
@@ -68,7 +68,7 @@ impl View for Home {
                 LinearLayout::horizontal(
                     Chain::new(Text::new("BLE:", Point::zero(), theme.label_style)).append(
                         Text::new(
-                            model.ble_status.to_string().as_str(),
+                            heapless::format!(15; "{}", &model.ble_status).unwrap().as_str(),
                             Point::zero(),
                             theme.text_style,
                         ),

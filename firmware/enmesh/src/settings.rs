@@ -56,6 +56,7 @@ impl BleSettings {
 
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WiFiSettings {
+    // pub essid: Option<heapless::string::String<32>>,
     // pub password: Option<heapless::string::String<32>>,
 }
 

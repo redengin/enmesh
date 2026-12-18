@@ -7,7 +7,7 @@ pub mod prelude {
     pub use super::View;
 
     /// provide string creation
-    pub use crate::alloc::string::ToString;
+    // pub use crate::alloc::string::ToString;
 
     pub use embedded_graphics::image::Image;
     pub use embedded_graphics::mono_font::{self, MonoTextStyle};
