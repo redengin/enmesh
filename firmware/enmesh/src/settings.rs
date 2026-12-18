@@ -1,6 +1,5 @@
 //! # Persisted Settings
-//! 
-
+//!
 
 // provide the enmesh primitives
 use crate::prelude::*;
@@ -39,7 +38,7 @@ impl BleSettings {
     /// returns the index of the added bond
     pub fn add_binding(&mut self, new_bond: trouble_host::BondInformation) -> usize {
         // replace the oldest
-        let index:usize = self.oldest_bond_index.into();
+        let index: usize = self.oldest_bond_index.into();
         debug!("{TAG} replacing the oldest bond @ {}", index);
         self.bonds[index] = Some(new_bond.into());
         self.oldest_bond_index = (self.oldest_bond_index + 1) % MAX_BLE_BONDS;
@@ -74,11 +73,9 @@ pub struct WiFiSettings {
 //     pub storage_weight: u8,
 // }
 
-
 //------------------------------------------------------------------------------
 #[cfg(test)]
-mod tests
-{
+mod tests {
     use super::*;
     use common::trouble_host;
 
@@ -88,16 +85,15 @@ mod tests
 
         // should be able to fill the bond array
         let binding = trouble_host::BondInformation::new(
-            trouble_host::Identity{
+            trouble_host::Identity {
                 addr: trouble_host::Address::random([0u8; 6]),
                 irk: None,
             },
             trouble_host::LongTermKey::from_le_bytes([0u8; 16]),
             trouble_host::connection::SecurityLevel::EncryptedAuthenticated,
-            true /* is_bonded */,
+            true, /* is_bonded */
         );
-        for i in 0..MAX_BLE_BONDS
-        {
+        for i in 0..MAX_BLE_BONDS {
             assert_eq!(i as usize, ble_settings.add_binding(binding.clone()));
             let bond = &ble_settings.bonds[i as usize].clone().unwrap();
             assert_eq!(bond.peer_address, binding.identity.addr.addr.into_inner());
@@ -105,19 +101,21 @@ mod tests
 
         // upon full bond array, should replace oldest
         let new_binding = trouble_host::BondInformation::new(
-            trouble_host::Identity{
+            trouble_host::Identity {
                 addr: trouble_host::Address::random([0xFFu8; 6]),
                 irk: None,
             },
             trouble_host::LongTermKey::from_le_bytes([0u8; 16]),
             trouble_host::connection::SecurityLevel::EncryptedAuthenticated,
-            true /* is_bonded */,
+            true, /* is_bonded */
         );
-        for i in 0..MAX_BLE_BONDS
-        {
+        for i in 0..MAX_BLE_BONDS {
             assert_eq!(i as usize, ble_settings.add_binding(new_binding.clone()));
             let bond = &ble_settings.bonds[i as usize].clone().unwrap();
-            assert_eq!(bond.peer_address, new_binding.identity.addr.addr.into_inner());
+            assert_eq!(
+                bond.peer_address,
+                new_binding.identity.addr.addr.into_inner()
+            );
         }
     }
 }

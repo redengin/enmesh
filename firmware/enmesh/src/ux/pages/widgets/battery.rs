@@ -61,7 +61,9 @@ impl crate::ux::pages::View for BatteryWidget {
 
         // draw the battery state inside the body
         Text::new(
-            heapless::format!(4; "{}", &model.battery_state).unwrap().as_str(),
+            heapless::format!(4; "{}", &model.battery_state)
+                .unwrap()
+                .as_str(),
             Point::zero(),
             theme.small_style,
         )
