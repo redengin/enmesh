@@ -278,9 +278,9 @@ pub async fn run(
 #[derive(Serialize, Deserialize, PartialEq, Clone)]
 pub struct StoredBleBond {
     /// BLE long term key
-    long_term_key: u128,
+    pub long_term_key: u128,
     /// BLE peer address
-    peer_address: [u8; 6],
+    pub peer_address: [u8; 6],
 }
 impl From<trouble_host::BondInformation> for StoredBleBond {
     fn from(bond_information: trouble_host::BondInformation) -> Self {

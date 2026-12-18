@@ -1,3 +1,7 @@
+//! # Persisted Settings
+//! 
+
+
 // provide the enmesh primitives
 use crate::prelude::*;
 const TAG: &str = "[Settings]";
@@ -22,35 +26,24 @@ pub struct UxSettings {
 }
 
 /// maximum number of ble bonds (i.e. stored pairings)
-/// - only support one bond for now, as that is the current design of MeshCore
-pub const MAX_BLE_BONDS: u8 = 1;
+pub const MAX_BLE_BONDS: u8 = 5;
 #[derive(Default, Clone, Serialize, Deserialize, PartialEq)]
 pub struct BleSettings {
-    /// tracks wrapping of the array, so that when a new binding is added
-    /// it will replace the oldest one
-    pub oldest_bond_index: u8,
-    pub bonds: [Option<crate::ble::StoredBleBond>; MAX_BLE_BONDS as usize],
+    bonds: [Option<crate::ble::StoredBleBond>; MAX_BLE_BONDS as usize],
+    /// tracks wrapping of the array
+    oldest_bond_index: u8,
 }
 impl BleSettings {
     /// add a new paired binding
     /// * if no binding slots are available, replaces the oldest binding slot
-    pub fn add_binding(&mut self, new_bond: trouble_host::BondInformation) {
-        // find an None to fill
-        for bond in self.bonds.iter_mut() {
-            if bond.is_none() {
-                debug!("{TAG} using an empty bond");
-                *bond = Some(new_bond.into());
-                return;
-            }
-        }
+    /// returns the index of the added bond
+    pub fn add_binding(&mut self, new_bond: trouble_host::BondInformation) -> usize {
         // replace the oldest
-        debug!(
-            "{TAG} replacing the oldest bond @ {}",
-            self.oldest_bond_index
-        );
-        self.bonds[self.oldest_bond_index as usize] = Some(new_bond.into());
+        let index:usize = self.oldest_bond_index.into();
+        debug!("{TAG} replacing the oldest bond @ {}", index);
+        self.bonds[index] = Some(new_bond.into());
         self.oldest_bond_index = (self.oldest_bond_index + 1) % MAX_BLE_BONDS;
-        debug!("{TAG} next oldest bond @ {}", self.oldest_bond_index);
+        return index.into();
     }
 }
 
@@ -80,3 +73,51 @@ pub struct WiFiSettings {
 //     /// 0 - none, 100 - maximum storage
 //     pub storage_weight: u8,
 // }
+
+
+//------------------------------------------------------------------------------
+#[cfg(test)]
+mod tests
+{
+    use super::*;
+    use common::trouble_host;
+
+    #[test]
+    fn ble_add_binding() {
+        let mut ble_settings = BleSettings::default();
+
+        // should be able to fill the bond array
+        let binding = trouble_host::BondInformation::new(
+            trouble_host::Identity{
+                addr: trouble_host::Address::random([0u8; 6]),
+                irk: None,
+            },
+            trouble_host::LongTermKey::from_le_bytes([0u8; 16]),
+            trouble_host::connection::SecurityLevel::EncryptedAuthenticated,
+            true /* is_bonded */,
+        );
+        for i in 0..MAX_BLE_BONDS
+        {
+            assert_eq!(i as usize, ble_settings.add_binding(binding.clone()));
+            let bond = &ble_settings.bonds[i as usize].clone().unwrap();
+            assert_eq!(bond.peer_address, binding.identity.addr.addr.into_inner());
+        }
+
+        // upon full bond array, should replace oldest
+        let new_binding = trouble_host::BondInformation::new(
+            trouble_host::Identity{
+                addr: trouble_host::Address::random([0xFFu8; 6]),
+                irk: None,
+            },
+            trouble_host::LongTermKey::from_le_bytes([0u8; 16]),
+            trouble_host::connection::SecurityLevel::EncryptedAuthenticated,
+            true /* is_bonded */,
+        );
+        for i in 0..MAX_BLE_BONDS
+        {
+            assert_eq!(i as usize, ble_settings.add_binding(new_binding.clone()));
+            let bond = &ble_settings.bonds[i as usize].clone().unwrap();
+            assert_eq!(bond.peer_address, new_binding.identity.addr.addr.into_inner());
+        }
+    }
+}
