@@ -1,5 +1,5 @@
 //! # Shared state for firmware
-//! 
+//!
 
 // provide the enmesh primitives
 use crate::prelude::*;

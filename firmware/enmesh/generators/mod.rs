@@ -15,7 +15,9 @@ pub fn svg_generate(svg_file: &std::path::Path, dir: &std::path::Path, mod_rs: &
 
     let svg_data = std::fs::read(svg_file).unwrap();
     let usvg_opt = resvg::usvg::Options::default();
-    let svg_tree = resvg::usvg::Tree::from_data(&svg_data, &usvg_opt).unwrap();
+    let svg_tree =
+        resvg::usvg::Tree::from_data(&svg_data, &usvg_opt, &resvg::usvg::Resolvers::default())
+            .unwrap();
 
     // add a new-line
     mod_rs.write_all(b"\n").unwrap();
