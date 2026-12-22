@@ -35,9 +35,9 @@ git = "https://github.com/esp-rs/esp-hal"
 features = ["unstable"]
 
 # provide println driver for logging
-[dependencies.esp-println]
-git = "https://github.com/esp-rs/esp-hal"
-features = ["log-04", "timestamp"]
+# [dependencies.esp-println]
+# git = "https://github.com/esp-rs/esp-hal"
+# features = ["log-04", "timestamp"]
 
 # (optional) provide ESP32 supplied panic handler
 [dependencies.esp-backtrace]
@@ -77,7 +77,7 @@ esp-backtrace-panic = [
 
 esp32 = [
     "esp-hal/esp32",
-    "esp-println/esp32",
+    # "esp-println/esp32",
     "esp-backtrace/esp32",
     "esp-rtos/esp32",
     "esp-storage/esp32",
@@ -88,7 +88,7 @@ esp32 = [
 
 esp32s3 = [
     "esp-hal/esp32s3",
-    "esp-println/esp32s3",
+    # "esp-println/esp32s3",
     "esp-backtrace/esp32s3",
     "esp-rtos/esp32s3",
     "esp-storage/esp32s3",
