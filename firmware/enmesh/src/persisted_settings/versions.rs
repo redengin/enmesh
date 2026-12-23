@@ -122,7 +122,7 @@ mod tests {
         let settings = crate::Settings::default();
         let mut buffer = [0u8; 1024];
         match to_buffer(&mut buffer, 0, settings.clone()) {
-            Ok(size) => {}
+            Ok(_) => {}
             Err(e) => panic!("Failed to serialize settings, {:?}", e),
         }
 
