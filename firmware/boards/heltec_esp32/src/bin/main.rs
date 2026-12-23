@@ -76,10 +76,7 @@ async fn main(spawner: embassy_executor::Spawner) {
     //--------------------------------------------------------------------------------
     #[cfg(not(feature = "disable-ux"))]
     debug!("creating UX peripherals interface...");
-    #[cfg(all(
-        not(feature = "disable-ux"),
-        feature = "wifi_lora_32-v3",
-    ))]
+    #[cfg(all(not(feature = "disable-ux"), feature = "wifi_lora_32-v3",))]
     let ux_io = tasks::ux::UxIo {
         button: InputPin!(peripherals.GPIO0),
         led: OutputPin!(peripherals.GPIO35),
@@ -91,10 +88,7 @@ async fn main(spawner: embassy_executor::Spawner) {
         scl: FlexPin!(peripherals.GPIO18),
         sda: FlexPin!(peripherals.GPIO17),
     };
-    #[cfg(all(
-        not(feature = "disable-ux"),
-        feature = "wifi_lora_32-v4",
-    ))]
+    #[cfg(all(not(feature = "disable-ux"), feature = "wifi_lora_32-v4",))]
     let ux_io = tasks::ux::UxIo {
         button: InputPin!(peripherals.GPIO0),
         led: OutputPin!(peripherals.GPIO35),

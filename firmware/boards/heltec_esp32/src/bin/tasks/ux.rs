@@ -147,8 +147,7 @@ mod display {
     }
 
     impl enmesh_firmware::PowerControl for Display {
-        fn is_powered(&self) -> bool
-        {
+        fn is_powered(&self) -> bool {
             self.is_powered
         }
 
@@ -346,7 +345,10 @@ mod display {
 
             trace!("{TAG} resetting display hardware...");
             // perform hardware reset and chip initialization
-            let _ = self.display.init().await
+            let _ = self
+                .display
+                .init()
+                .await
                 .map_err(|e| error!("{TAG} failed ot intialized display: {:?}", e));
 
             self.is_powered = true;
