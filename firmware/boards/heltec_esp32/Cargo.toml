@@ -8,7 +8,11 @@ publish = false
 [dependencies]
 # crates necessary for build (FIXME unable to import from soc_esp32)
 embassy-executor = { version = "*", features = ["log"] }
-esp-rtos = { git = "https://github.com/esp-rs/esp-hal", features = ["embassy", "esp-radio", "esp-alloc"] }
+esp-rtos = { version = "0.5.0", features = [
+    "embassy",
+    "esp-radio",
+    "esp-alloc",
+] }
 
 common = { path = "../../common" }
 enmesh-firmware = { path = "../../enmesh" }
@@ -16,7 +20,7 @@ soc-esp32 = { path = "../../soc/esp32", features = ["esp32s3"] }
 
 # screen drivers
 display-interface-spi = "*"
-ssd1306 = { version = "*", features = ["async", "graphics"], optional = true }
+ssd1306 = { version = "0.10.0", features = ["async", "graphics"], optional = true }
 epd-rs = { git = "https://github.com/redengin/epd-rs.git", features = ["log", "async"], optional = true }
 
 #-------------------------------------------------------------------------------

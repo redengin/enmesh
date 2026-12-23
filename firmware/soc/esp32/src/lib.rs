@@ -11,14 +11,14 @@
 esp_bootloader_esp_idf::esp_app_desc!();
 
 // re-export esp32 crates
-pub use esp_alloc;
-pub use esp_backtrace;
-pub use esp_bootloader_esp_idf;
 pub use esp_hal;
-pub use esp_println;
-pub use esp_radio;
+pub use esp_bootloader_esp_idf;
+pub use esp_log;
+pub use esp_backtrace;
 pub use esp_rtos;
 pub use esp_storage;
+pub use esp_radio;
+pub use esp_alloc;
 
 /// provide onchip storage
 pub mod onchip_storage;

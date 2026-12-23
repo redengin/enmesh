@@ -75,7 +75,7 @@ impl OnchipStorage {
     }
 }
 
-use embassy_sync::blocking_mutex::raw::{CriticalSectionRawMutex, RawMutex};
+use embassy_sync::blocking_mutex::raw::{CriticalSectionRawMutex, ScopedRawMutex};
 /// esp_hal only supports one flash operation at a time
 static FLASH_MUTEX: CriticalSectionRawMutex = CriticalSectionRawMutex::new();
 
@@ -116,7 +116,7 @@ impl enmesh_firmware::storage::Storage for Partition {
                 (self.address + offset),
                 buffer.len()
             );
-            FLASH_MUTEX.lock(|| {
+            FLASH_MUTEX.with_lock(|| {
                 let _ = esp_storage::ll::spiflash_read(
                     (self.address + offset) as u32,
                     buffer.as_mut_ptr() as *mut u32,
@@ -143,7 +143,7 @@ impl enmesh_firmware::storage::Storage for Partition {
                 (self.address + offset),
                 buffer.len()
             );
-            FLASH_MUTEX.lock(|| {
+            FLASH_MUTEX.with_lock(|| {
                 let _ = esp_storage::ll::spiflash_write(
                     (self.address + offset) as u32,
                     buffer.as_ptr() as *mut u32,
@@ -175,7 +175,7 @@ impl enmesh_firmware::storage::Storage for Partition {
         let upto_sector = actual_sector + sector_count;
         unsafe {
             debug!("{TAG} erasing sectors {}..{}", actual_sector, upto_sector);
-            FLASH_MUTEX.lock(|| {
+            FLASH_MUTEX.with_lock(|| {
                 for sector in actual_sector..upto_sector {
                     let _ = esp_storage::ll::spiflash_erase_sector(sector as u32);
                 }

@@ -13,7 +13,7 @@ use soc_esp32::*;
 /// provide task implementations
 mod tasks;
 
-#[esp_rtos::main]
+#[soc_esp32::esp_rtos::main]
 async fn main(spawner: embassy_executor::Spawner) {
     // create a heap for alloc support
     soc_esp32::init_heap();
@@ -28,7 +28,8 @@ async fn main(spawner: embassy_executor::Spawner) {
     };
 
     // initialize logging levels
-    esp_println::logger::init_logger_from_env();
+    // FIXME
+    // esp_log::init_uart!(peripherals, soc_esp32::esp_hal);
 
     // initialize RTOS
     debug!("initializing RTOS...");
@@ -45,31 +46,31 @@ async fn main(spawner: embassy_executor::Spawner) {
 
     // Map the LoRa hardware interfaces to peripherals
     //--------------------------------------------------------------------------------
-    debug!("creating LoRa peripheral interface...");
-    #[cfg(feature = "wireless_stick_v3")]
-    let lora_io = tasks::lora::LoraIo {
-        reset: OutputPin!(peripherals.GPIO7),
-        dio: InputPin!(peripherals.GPIO26),
-        // FIXME no PIN identified for BUSY in schematic
-        busy: InputPin!(peripherals.GPIO13),
-        spi: peripherals.SPI2,
-        nss: OutputPin!(peripherals.GPIO18, esp_hal::gpio::Level::High),
-        sck: OutputPin!(peripherals.GPIO5),
-        mosi: OutputPin!(peripherals.GPIO27),
-        miso: InputPin!(peripherals.GPIO19),
-    };
-    #[cfg(not(feature = "wireless_stick_v3"))]
-    let lora_io = tasks::lora::LoraIo {
-        // use standard LoRa pins
-        reset: OutputPin!(peripherals.GPIO12),
-        dio: InputPin!(peripherals.GPIO14),
-        busy: InputPin!(peripherals.GPIO13),
-        spi: peripherals.SPI2,
-        nss: OutputPin!(peripherals.GPIO8, esp_hal::gpio::Level::High),
-        sck: OutputPin!(peripherals.GPIO9),
-        mosi: OutputPin!(peripherals.GPIO10),
-        miso: InputPin!(peripherals.GPIO11),
-    };
+    // debug!("creating LoRa peripheral interface...");
+    // #[cfg(feature = "wireless_stick_v3")]
+    // let lora_io = tasks::lora::LoraIo {
+    //     reset: OutputPin!(peripherals.GPIO7),
+    //     dio: InputPin!(peripherals.GPIO26),
+    //     // FIXME no PIN identified for BUSY in schematic
+    //     busy: InputPin!(peripherals.GPIO13),
+    //     spi: peripherals.SPI2,
+    //     nss: OutputPin!(peripherals.GPIO18, esp_hal::gpio::Level::High),
+    //     sck: OutputPin!(peripherals.GPIO5),
+    //     mosi: OutputPin!(peripherals.GPIO27),
+    //     miso: InputPin!(peripherals.GPIO19),
+    // };
+    // #[cfg(not(feature = "wireless_stick_v3"))]
+    // let lora_io = tasks::lora::LoraIo {
+    //     // use standard LoRa pins
+    //     reset: OutputPin!(peripherals.GPIO12),
+    //     dio: InputPin!(peripherals.GPIO14),
+    //     busy: InputPin!(peripherals.GPIO13),
+    //     spi: peripherals.SPI2,
+    //     nss: OutputPin!(peripherals.GPIO8, esp_hal::gpio::Level::High),
+    //     sck: OutputPin!(peripherals.GPIO9),
+    //     mosi: OutputPin!(peripherals.GPIO10),
+    //     miso: InputPin!(peripherals.GPIO11),
+    // };
 
     // Map the UX hardware interfaces to peripherals
     //--------------------------------------------------------------------------------
@@ -153,8 +154,8 @@ async fn main(spawner: embassy_executor::Spawner) {
         .unwrap(),
     );
 
-    debug!("starting LoRa task...");
-    spawner.spawn(tasks::lora::task_lora(global_state, lora_io).unwrap());
+    // debug!("starting LoRa task...");
+    // spawner.spawn(tasks::lora::task_lora(global_state, lora_io).unwrap());
 
     #[cfg(not(feature = "disable-ux"))]
     {

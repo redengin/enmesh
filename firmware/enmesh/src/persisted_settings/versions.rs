@@ -93,7 +93,7 @@ pub fn store(
 
 /// use postcard to serialize the persistent settings
 fn to_buffer(
-    mut buffer: &mut [u8],
+    buffer: &mut [u8],
     id: u8,
     settings: crate::Settings,
 ) -> Result<usize, postcard::Error> {

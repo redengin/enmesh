@@ -13,12 +13,11 @@ pub fn ttf_generate(
 pub fn svg_generate(svg_file: &std::path::Path, dir: &std::path::Path, mod_rs: &mut std::fs::File) {
     println!("\tGenerating image assets for {:?}", svg_file);
 
+    // parse the svg data
     let svg_data = std::fs::read(svg_file).unwrap();
     let usvg_opt = resvg::usvg::Options::default();
     let svg_tree =
-        // resvg::usvg::Tree::from_data(&svg_data, &usvg_opt, &resvg::usvg::Resolvers::default())
-        //     .unwrap();
-        resvg::usvg::Tree::from_data(&svg_data, &usvg_opt)
+        resvg::usvg::Tree::from_data(&svg_data, &usvg_opt, &resvg::usvg::Resolvers::default())
             .unwrap();
 
     // add a new-line

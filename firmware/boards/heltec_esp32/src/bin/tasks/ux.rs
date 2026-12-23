@@ -88,7 +88,7 @@ mod display {
     use common::*;
 
     /// provide logging primititives
-    use log::*;
+    // use log::*;
     const TAG: &str = "[SSD1306]";
 
     /// provide enmesh firmware primitives

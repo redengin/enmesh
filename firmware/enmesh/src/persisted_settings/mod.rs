@@ -3,7 +3,7 @@
 
 /// provide enmesh firmware primitives
 use crate::prelude::*;
-const TAG: &str = "[PersistedSettings]";
+// const TAG: &str = "[PersistedSettings]";
 
 // provide support for converting older versions of persisted settings
 mod versions;
