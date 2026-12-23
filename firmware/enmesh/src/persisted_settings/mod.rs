@@ -1,5 +1,5 @@
 //! # Peristent Settings support
-//! 
+//!
 
 /// provide enmesh firmware primitives
 use crate::prelude::*;
@@ -216,21 +216,6 @@ mod tests {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // impl PersistedSettings {
 //     // pub fn load(settings_partition: &mut impl crate::storage::Storage) -> Option<Self> {
