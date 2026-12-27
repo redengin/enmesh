@@ -27,7 +27,7 @@ async fn main(spawner: embassy_executor::Spawner) {
         esp_hal::init(esp_hal::Config::default().with_cpu_clock(esp_hal::clock::CpuClock::max()))
     };
 
-    // initialize logging (uses env ESP_LOG)
+    // initialize logging (per ESP_LOG environment)
     esp_log::init_uart!(peripherals, soc_esp32::esp_hal);
 
     // initialize RTOS
