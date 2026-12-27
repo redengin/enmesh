@@ -5,4 +5,4 @@ pub(crate) mod settings;
 pub(crate) mod ble;
 pub(crate) mod ux;
 // pub(crate) mod wifi;
-pub(crate) mod usb_serial;
+// pub(crate) mod usb_serial;

@@ -27,9 +27,8 @@ async fn main(spawner: embassy_executor::Spawner) {
         esp_hal::init(esp_hal::Config::default().with_cpu_clock(esp_hal::clock::CpuClock::max()))
     };
 
-    // initialize logging levels
-    // FIXME
-    // esp_log::init_uart!(peripherals, soc_esp32::esp_hal);
+    // initialize logging (uses env ESP_LOG)
+    esp_log::init_uart!(peripherals, soc_esp32::esp_hal);
 
     // initialize RTOS
     debug!("initializing RTOS...");
@@ -170,16 +169,16 @@ async fn main(spawner: embassy_executor::Spawner) {
     }
 
     //--------------------------------------------------------------------------------
-    debug!("creating usb serial task...");
+    // debug!("creating usb serial task...");
     // hold off on starting up the serial interface (to allow boot logging to complete)
-    Timer::after_secs(2).await;
-    let usb_serial_io = tasks::usb_serial::UsbSerialIo {
-        uart: peripherals.UART0,
-        rx: InputPin!(peripherals.GPIO44),
-        tx: OutputPin!(peripherals.GPIO43),
-    };
-    spawner.spawn(tasks::usb_serial::task_usb_serial(global_state, usb_serial_io).unwrap());
-    debug!("usb serial task created");
+    // Timer::after_secs(2).await;
+    // let usb_serial_io = tasks::usb_serial::UsbSerialIo {
+    //     uart: peripherals.UART0,
+    //     rx: InputPin!(peripherals.GPIO44),
+    //     tx: OutputPin!(peripherals.GPIO43),
+    // };
+    // spawner.spawn(tasks::usb_serial::task_usb_serial(global_state, WRITER).unwrap());
+    // debug!("usb serial task created");
     //--------------------------------------------------------------------------------
 
     info!("enmesh firmware running...");

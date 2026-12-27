@@ -23,12 +23,12 @@ pub use esp_alloc;
 /// provide onchip storage
 pub mod onchip_storage;
 
-// provide the shared crates via re-export
+// use the shared crates via re-export
 use common::*;
 
 /// provide logging timestamps
 #[unsafe(no_mangle)]
-pub extern "Rust" fn _esp_println_timestamp() -> u64 {
+pub extern "Rust" fn _esp_log_timestamp() -> u64 {
     // Returns milliseconds since power on
     esp_hal::time::Instant::now()
         .duration_since_epoch()
