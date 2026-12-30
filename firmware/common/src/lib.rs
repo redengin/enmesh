@@ -12,6 +12,7 @@ pub use log;
 
 // embedded primitives
 //------------------------------------------------------------------------------
+pub use embedded_io;
 pub use embedded_hal;
 pub use embedded_hal_async;
 pub use embedded_hal_bus;

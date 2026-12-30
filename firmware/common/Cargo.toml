@@ -15,6 +15,7 @@ static_cell = "*"
 embedded-hal = "*"
 embedded-hal-async = "*"
 embedded-hal-bus = { version = "*", features = ["async"] }
+embedded-io = "*"
 embedded-storage = "*"
 #-------------------------------------------------------------------------------
 
