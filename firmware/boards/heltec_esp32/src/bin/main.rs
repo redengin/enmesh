@@ -34,7 +34,8 @@ async fn main(spawner: embassy_executor::Spawner) {
         rx: InputPin!(peripherals.GPIO44),
         tx: OutputPin!(peripherals.GPIO43),
     };
-    static LOG_WRITER: static_cell::StaticCell<tasks::serial::Serial> = static_cell::StaticCell::new();
+    static LOG_WRITER: static_cell::StaticCell<tasks::serial::Serial> =
+        static_cell::StaticCell::new();
     let serial = tasks::serial::Serial::new(serial_io);
     // initialize logging (per ESP_LOG environment)
     esp_log::init(LOG_WRITER.init(serial));
@@ -47,7 +48,7 @@ async fn main(spawner: embassy_executor::Spawner) {
     // TODO by default idle hook simply runs WFI - but perhaps we want to do more to save power?
     // esp_rtos::start_with_idle_hook(timg0.timer0, sw_int.software_interrupt0, idle_hook);
 
-    // intialize global state
+    // initialize global state
     debug!("initializing global state...");
     // create globally shared state
     let global_state = enmesh_firmware::STATE.init(RwLock::new(enmesh_firmware::State::new()));
