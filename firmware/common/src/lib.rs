@@ -12,13 +12,13 @@ pub use log;
 
 // embedded primitives
 //------------------------------------------------------------------------------
-pub use heapless;
-pub use static_cell;
 pub use embedded_hal;
 pub use embedded_hal_async;
 pub use embedded_hal_bus;
 pub use embedded_io;
 pub use embedded_storage;
+pub use heapless;
+pub use static_cell;
 //------------------------------------------------------------------------------
 
 // embassy RTOS support
