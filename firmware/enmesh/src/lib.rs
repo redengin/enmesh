@@ -10,6 +10,7 @@ pub mod prelude {
     pub use common::embassy_sync::blocking_mutex::raw::NoopRawMutex;
     pub use common::embassy_sync::rwlock::RwLock;
     pub use common::embassy_time::{Delay, Duration, Instant, Ticker, Timer};
+    pub use common::embedded_io;
     pub use common::log::*;
 }
 

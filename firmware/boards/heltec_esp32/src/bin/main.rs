@@ -4,6 +4,7 @@
 #![no_std]
 #![no_main]
 
+use common::static_cell;
 /// provide enmesh firmware primitives
 use enmesh_firmware::prelude::*;
 
@@ -27,8 +28,16 @@ async fn main(spawner: embassy_executor::Spawner) {
         esp_hal::init(esp_hal::Config::default().with_cpu_clock(esp_hal::clock::CpuClock::max()))
     };
 
+    // map the serial port
+    let serial_io = tasks::serial::SerialIo {
+        uart: peripherals.UART0,
+        rx: InputPin!(peripherals.GPIO44),
+        tx: OutputPin!(peripherals.GPIO43),
+    };
+    static LOG_WRITER: static_cell::StaticCell<tasks::serial::Serial> = static_cell::StaticCell::new();
+    let serial = tasks::serial::Serial::new(serial_io);
     // initialize logging (per ESP_LOG environment)
-    esp_log::init_uart!(peripherals, soc_esp32::esp_hal);
+    esp_log::init(LOG_WRITER.init(serial));
 
     // initialize RTOS
     debug!("initializing RTOS...");
