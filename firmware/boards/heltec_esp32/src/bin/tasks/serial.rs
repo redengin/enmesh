@@ -68,49 +68,6 @@ impl embedded_io::Read for Serial {
     }
 }
 
-// pub(crate) struct Serial
-// {
-
-// }
-// impl Serial {
-//     pub fn init(serial_io: SerialIo) -> Self
-//     {
-//         Self {
-
-//         }
-//     }
-// }
-// impl embedded_io::ErrorType for Serial {
-//     type Error = embedded_io::ErrorKind;
-// }
-// impl embedded_io::Write for Serial {
-
-//     fn write(&mut self, buf: &[u8]) -> Result<usize, Self::Error> {
-//         todo!()
-//     }
-
-//     fn flush(&mut self) -> Result<(), Self::Error> {
-//         todo!()
-//     }
-// }
-// unsafe impl Send for Serial {
-// }
-
-// // pub(crate) fn init_logger(
-// //     usb_serial_io: &UsbSerialIo
-// // ) {
-// //     let serial = esp_hal::uart::Uart::new(
-// //         usb_serial_io.uart,
-// //         esp_hal::uart::Config::default(),
-// //     )
-// //     .unwrap()
-// //     .with_tx(usb_serial_io.tx);
-// //     use esp_hal::uart::Uart;
-// //     use esp_hal::Blocking;
-// //     static WRITER: static_cell::StaticCell<Uart<'static, Blocking>> = static_cell::StaticCell::new();
-// //     esp_log::init(WRITER.init(serial));
-// // }
-
 // // // #[embassy_executor::task]
 // // // pub(crate) async fn task_usb_serial(
 // // //     global_state: &'static RwLock<NoopRawMutex, enmesh_firmware::State>,
